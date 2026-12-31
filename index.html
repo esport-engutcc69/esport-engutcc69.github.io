@@ -1575,6 +1575,23 @@
           + '<button class="auth-btn" onclick="logoutUser()">ออกจากระบบ</button>';
       }
       if (mobileBtn) mobileBtn.textContent = 'ออก (' + (currentSession.role === 'admin' ? 'Admin' : 'นศ.') + ')';
+      showApprovedBadge();
+    }
+    async function showApprovedBadge() {
+      const session = currentSession;
+      if (!session || session.role !== 'student' || !useLiveBackend()) return;
+      try {
+        const approved = await window.UTCC_API.isApproved(session.id);
+        if (approved !== true || currentSession !== session) return;
+        const chip = document.querySelector('#auth-header-controls .auth-user-chip');
+        if (chip && !chip.querySelector('.approved-check')) {
+          chip.insertAdjacentHTML('afterbegin', '<span class="approved-check" title="ได้รับการอนุมัติแล้ว" aria-label="ได้รับการอนุมัติแล้ว" style="color:#22c55e;font-weight:700;margin-right:6px;">✔</span>');
+        }
+        const mobileBtn = document.getElementById('mobile-auth-trigger');
+        if (mobileBtn) mobileBtn.textContent = '✅ ออก (นศ.)';
+      } catch (err) {
+        console.warn('ตรวจสถานะอนุมัติไม่สำเร็จ', err);
+      }
     }
     function handleMobileAuthClick() {
       if (currentSession) logoutUser();
