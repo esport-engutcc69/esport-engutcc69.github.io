@@ -1127,11 +1127,7 @@
         </div>
       </div>
 
-      <section class="podium-section glass-card" aria-labelledby="podium-title">
-        <div class="podium-heading">
-          <h2 id="podium-title">เกมที่กำลังนำ</h2>
-
-        </div>
+      <section class="podium-section glass-card" aria-label="อันดับเกมจากผลโหวต">
         <svg class="trophy-art" viewBox="0 0 320 190" role="img" aria-label="ถ้วยรางวัลบนแท่นอันดับ 2 1 และ 3" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="trophy-gold" x2=".8" y2="1"><stop stop-color="#fff0a0"/><stop offset=".45" stop-color="#ffc431"/><stop offset="1" stop-color="#e89712"/></linearGradient>
@@ -2003,7 +1999,7 @@
       document.getElementById('upload-preview-wrap').classList.add('hidden');
     }
 
-    function handleRegisterSubmit(e) {
+    async function handleRegisterSubmit(e) {
       e.preventDefault();
       const form = e.target;
       const fd = new FormData(form);
@@ -2014,14 +2010,46 @@
         return;
       }
 
-      const duplicate = registrations.find(r => r.studentId === studentId && r.status !== 'rejected');
-      if (duplicate) {
-        showToast(`รหัส ${studentId} ลงทะเบียนไว้แล้ว (${statusLabel(duplicate.status)})`);
-        return;
+      if (!useLiveBackend()) {
+        const duplicate = registrations.find(r => r.studentId === studentId && r.status !== 'rejected');
+        if (duplicate) {
+          showToast(`รหัส ${studentId} ลงทะเบียนไว้แล้ว (${statusLabel(duplicate.status)})`);
+          return;
+        }
+      }
+
+      let evidencePath = '';
+      let createdRow = null;
+      if (useLiveBackend()) {
+        try {
+          const blob = await (await fetch(uploadedEvidenceData)).blob();
+          const fileObj = new File([blob], uploadedEvidenceName || 'evidence.jpg', { type: blob.type || 'image/jpeg' });
+          evidencePath = await window.UTCC_API.uploadEvidence(fileObj, studentId);
+          const inserted = await window.UTCC_API.submitRegistration({
+            student_id: studentId,
+            full_name: String(fd.get('fullName')).trim(),
+            nickname: String(fd.get('nickname')).trim(),
+            year_level: String(fd.get('year')),
+            major: String(fd.get('major')),
+            contact_type: String(fd.get('contactType')),
+            contact_handle: String(fd.get('contactHandle')).trim(),
+            evidence_path: evidencePath,
+            evidence_name: uploadedEvidenceName || 'evidence.jpg'
+          });
+          createdRow = Array.isArray(inserted) ? inserted[0] : inserted;
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err);
+          if (/duplicate|23505|unique/i.test(msg)) {
+            showToast(`รหัสนักศึกษา ${studentId} ลงทะเบียนไว้แล้ว`);
+          } else {
+            showToast('ส่งข้อมูลลงทะเบียนเข้า Supabase ไม่สำเร็จ: ' + msg);
+          }
+          return;
+        }
       }
 
       const record = {
-        id: 'reg-' + Date.now(),
+        id: (createdRow && createdRow.id) ? createdRow.id : ('reg-' + Date.now()),
         fullName: String(fd.get('fullName')).trim(),
         nickname: String(fd.get('nickname')).trim(),
         studentId,
@@ -2030,10 +2058,11 @@
         contactType: String(fd.get('contactType')),
         contactHandle: String(fd.get('contactHandle')).trim(),
         evidenceUrl: uploadedEvidenceData,
+        evidencePath,
         evidenceName: uploadedEvidenceName || 'evidence.jpg',
         status: 'pending',
         rejectReason: '',
-        createdAt: new Date().toISOString()
+        createdAt: (createdRow && createdRow.created_at) ? createdRow.created_at : new Date().toISOString()
       };
 
       registrations.unshift(record);
@@ -2108,11 +2137,11 @@
       renderVoteOptions();
     }
 
-    function handleVoteSubmit(e) {
+    async function handleVoteSubmit(e) {
       e.preventDefault();
       const studentId = document.getElementById('vote-student-id').value.trim();
       if (!studentId) return;
-      if (votes.some(v => v.studentId === studentId)) {
+      if (!useLiveBackend() && votes.some(v => v.studentId === studentId)) {
         showToast(`รหัสนักศึกษา ${studentId} ได้ใช้สิทธิ์โหวตไปแล้ว`);
         return;
       }
@@ -2121,6 +2150,19 @@
         customName = document.getElementById('other-game-input').value.trim();
         if (!customName) {
           showToast('กรุณาระบุชื่อเกมที่ต้องการเสนอ');
+          return;
+        }
+      }
+      if (useLiveBackend()) {
+        try {
+          await window.UTCC_API.submitVote({ studentId, gameId: selectedVoteGame, customGameName: customName });
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err);
+          if (/duplicate|23505|unique/i.test(msg)) {
+            showToast(`รหัสนักศึกษา ${studentId} ได้ใช้สิทธิ์โหวตไปแล้ว`);
+          } else {
+            showToast('บันทึกผลโหวตไม่สำเร็จ: ' + msg);
+          }
           return;
         }
       }
@@ -2178,6 +2220,11 @@
         name.textContent = game ? game.name : 'รอผลโหวต';
         card.appendChild(name);
         if (game) {
+          const pct = document.createElement('span');
+          pct.className = 'podium-pct tabular-nums';
+          pct.style.cssText = 'display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#800020;background:rgba(128,0,32,0.1);';
+          pct.textContent = game.pct + '%';
+          card.appendChild(pct);
           const platform = document.createElement('span');
           platform.className = 'podium-platform';
           platform.textContent = game.tag;
@@ -2327,9 +2374,17 @@
       `).join('');
     }
 
-    function approveStudent(id) {
+    async function approveStudent(id) {
       const rec = registrations.find(r => r.id === id);
       if (!rec) return;
+      if (useLiveBackend()) {
+        try {
+          await window.UTCC_API.updateRegistrationStatus(id, 'approved', '');
+        } catch (err) {
+          showToast('อนุมัติใน Supabase ไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+          return;
+        }
+      }
       rec.status = 'approved';
       rec.rejectReason = '';
       saveData();
@@ -2356,11 +2411,19 @@
       document.getElementById('reject-reason-input').value = text;
     }
 
-    function confirmReject() {
+    async function confirmReject() {
       const reason = document.getElementById('reject-reason-input').value.trim();
       if (!reason) { showToast('กรุณาระบุเหตุผลในการปฏิเสธ'); return; }
       const rec = registrations.find(r => r.id === activeRejectId);
       if (!rec) return;
+      if (useLiveBackend()) {
+        try {
+          await window.UTCC_API.updateRegistrationStatus(activeRejectId, 'rejected', reason);
+        } catch (err) {
+          showToast('บันทึกการปฏิเสธไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+          return;
+        }
+      }
       rec.status = 'rejected';
       rec.rejectReason = reason;
       saveData();
@@ -2370,12 +2433,24 @@
       showToast(`ปฏิเสธคำขอของ ${rec.fullName} แล้ว`);
     }
 
-    function openEvidenceModal(id) {
+    async function openEvidenceModal(id) {
       const rec = registrations.find(r => r.id === id);
       if (!rec) return;
       document.getElementById('modal-student-name').textContent = `${rec.fullName} (${rec.nickname})`;
       document.getElementById('modal-student-meta').textContent = `${rec.studentId} · ${rec.year} · ${rec.major}`;
-      document.getElementById('modal-evidence-img').src = rec.evidenceUrl;
+      const imgEl = document.getElementById('modal-evidence-img');
+      imgEl.src = rec.evidenceUrl || '';
+      if (!rec.evidenceUrl && rec.evidencePath && useLiveBackend()) {
+        if (String(rec.evidencePath).startsWith('data:')) {
+          imgEl.src = rec.evidencePath;
+        } else {
+          try {
+            imgEl.src = await window.UTCC_API.createSignedEvidenceUrl(rec.evidencePath, 300);
+          } catch (err) {
+            showToast('เปิดรูปหลักฐานไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+          }
+        }
+      }
       document.getElementById('modal-footer-actions').innerHTML = `
         <div>${statusBadgeHtml(rec.status)}</div>
         <div class="btn-row">
