@@ -1113,7 +1113,7 @@
         <div class="stat-card glass-card">
           <div class="stat-label">จำนวนโหวตเกม</div>
           <div id="stat-total-votes" class="stat-value tabular-nums">0</div>
-          <div class="stat-sub">1 รหัสนักศึกษา / 1 สิทธิ์</div>
+          <div class="stat-sub">โหวตได้หลายเกม</div>
         </div>
         <div class="stat-card glass-card">
           <div class="stat-label">เกมอันดับ 1 ตอนนี้</div>
@@ -1350,7 +1350,7 @@
       <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
         <div class="section-head">
           <h2>โหวตเกมที่อยากแข่งขัน</h2>
-          <p>จำกัดสิทธิ์ 1 รหัสนักศึกษา โหวตได้ 1 ครั้ง ผลคะแนนอัปเดตแบบเรียลไทม์</p>
+          <p>เลือกโหวตได้หลายเกม เกมละ 1 เสียงต่อรหัสนักศึกษา</p>
         </div>
         <div class="glass-subtle" style="padding:7px 14px; border-radius:12px; font-size:12px; color:var(--text-muted); display:inline-flex; align-items:center; gap:8px;">
           <span class="dot"></span>
@@ -1361,7 +1361,7 @@
       <div class="vote-layout">
         <form id="vote-form" class="form-card glass-card stack-5" onsubmit="handleVoteSubmit(event)">
           <div class="field">
-            <label>รหัสนักศึกษา (เพื่อยืนยันสิทธิ์ 1 คน / 1 โหวต) <span class="req">*</span></label>
+            <label>รหัสนักศึกษา <span class="req">*</span></label>
             <input id="vote-student-id" class="input tabular-nums" required type="text" inputmode="numeric" data-student-id minlength="13" maxlength="13" pattern="[0-9]{13}" title="กรอกรหัสนักศึกษาเป็นตัวเลข 13 หลัก" placeholder="เช่น 2410711102000" />
           </div>
 
@@ -1466,7 +1466,7 @@
           <div id="adm-kpi-rejected" class="stat-value tabular-nums accent">0</div>
         </div>
         <div class="stat-card glass-card">
-          <div class="stat-label">ผู้โหวตเกมทั้งหมด</div>
+          <div class="stat-label">เสียงโหวตทั้งหมด</div>
           <div id="adm-kpi-votes" class="stat-value tabular-nums">0</div>
         </div>
       </div>
@@ -1908,7 +1908,7 @@
     }
     // Change activeNewsPhase to display another phase.
     const phaseNews = {
-      voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · 1 รหัสนักศึกษา / 1 สิทธิ์โหวต', action: 'โหวตเกมที่อยากแข่ง', tab: 'vote' },
+      voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · โหวตได้หลายเกม เกมละ 1 เสียง', action: 'โหวตเกมที่อยากแข่ง', tab: 'vote' },
       announcement: { title: 'เฟสที่ 2', note: 'หมายเหตุ: ติดตามรายชื่อเกมที่ได้รับเลือกให้จัดแข่งขัน', action: 'ดูประกาศเกม', tab: 'announcements' },
       teams: { title: 'เฟสที่ 3', note: 'หมายเหตุ: ลงทะเบียนทีมสำหรับเกมที่ประกาศจัดแข่งขัน', action: 'ลงทะเบียนทีม', tab: 'teams' }
     };
@@ -2255,7 +2255,7 @@
         } catch (err) {
           const msg = String(err && err.message ? err.message : err);
           if (/duplicate|23505|unique/i.test(msg)) {
-            showToast(`รหัสนักศึกษา ${studentId} ได้ใช้สิทธิ์โหวตไปแล้ว`);
+            showToast('รหัสนักศึกษานี้โหวตเกมนี้ไปแล้ว เลือกโหวตเกมอื่นได้');
           } else {
             showToast('บันทึกผลโหวตไม่สำเร็จ: ' + msg);
           }

@@ -91,14 +91,23 @@ INSERT INTO public.games (id, name, genre, platform, sort_order, is_active) VALU
   ('other',    'เสนอเกมอื่นเพิ่มเติม', 'ระบุชื่อเกมที่อยากแข่ง', 'Custom', 5, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
--- 4. ตาราง game_votes (1 รหัสนักศึกษา โหวตได้ 1 ครั้ง)
+-- 4. ตาราง game_votes (1 รหัสนักศึกษาโหวตได้หลายเกม เกมละ 1 เสียง)
 CREATE TABLE IF NOT EXISTS public.game_votes (
   id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id          UUID REFERENCES auth.users(id) ON DELETE SET NULL DEFAULT auth.uid(),
-  student_id       VARCHAR(13) UNIQUE NOT NULL,
+  student_id       VARCHAR(13) NOT NULL,
   game_id          VARCHAR(40) NOT NULL REFERENCES public.games(id),
   custom_game_name VARCHAR(120) DEFAULT '',
   created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS game_votes_student_choice_key
+ON public.game_votes (
+  student_id,
+  game_id,
+  (CASE WHEN game_id = 'other'
+    THEN lower(regexp_replace(trim(coalesce(custom_game_name, '')), '\s+', ' ', 'g'))
+    ELSE '' END)
 );
 
 -- 5. RPC สรุปผลโหวตแบบสาธารณะ (ไม่เปิดเผย student_id ของผู้โหวต)
