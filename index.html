@@ -1127,7 +1127,11 @@
         </div>
       </div>
 
-      <section class="podium-section glass-card" aria-label="อันดับเกมจากผลโหวต">
+      <section class="podium-section glass-card" aria-labelledby="podium-title">
+        <div class="podium-heading">
+          <h2 id="podium-title">เกมที่กำลังนำ</h2>
+
+        </div>
         <svg class="trophy-art" viewBox="0 0 320 190" role="img" aria-label="ถ้วยรางวัลบนแท่นอันดับ 2 1 และ 3" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="trophy-gold" x2=".8" y2="1"><stop stop-color="#fff0a0"/><stop offset=".45" stop-color="#ffc431"/><stop offset="1" stop-color="#e89712"/></linearGradient>
@@ -2161,11 +2165,6 @@
         name.textContent = game ? game.name : 'รอผลโหวต';
         card.appendChild(name);
         if (game) {
-          const pct = document.createElement('span');
-          pct.className = 'podium-pct tabular-nums';
-          pct.style.cssText = 'display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#800020;background:rgba(128,0,32,0.1);';
-          pct.textContent = game.pct + '%';
-          card.appendChild(pct);
           const platform = document.createElement('span');
           platform.className = 'podium-platform';
           platform.textContent = game.tag;
@@ -2446,19 +2445,9 @@
     document.getElementById('reject-modal').addEventListener('click', (e) => {
       if (e.target.id === 'reject-modal') closeRejectModal();
     });
-    const loginBackdrop = document.getElementById('login-modal');
-    let loginPointerStartedOnBackdrop = false;
-    loginBackdrop.addEventListener('pointerdown', (e) => {
-      loginPointerStartedOnBackdrop = e.target === loginBackdrop && e.button === 0;
+    document.getElementById('login-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal') closeLoginModal();
     });
-    loginBackdrop.addEventListener('pointercancel', () => {
-      loginPointerStartedOnBackdrop = false;
-    });
-    loginBackdrop.addEventListener('click', (e) => {
-      if (loginPointerStartedOnBackdrop && e.target === loginBackdrop) closeLoginModal();
-      loginPointerStartedOnBackdrop = false;
-    });
-
 
     applyAuthState();
     switchTab('overview');
