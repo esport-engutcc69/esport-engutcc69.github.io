@@ -1711,6 +1711,19 @@
       if (!useLiveBackend()) return;
       try {
         if (isAdmin()) {
+          let profile = null;
+          try {
+            profile = await window.UTCC_API.getMyProfile();
+          } catch (err) {
+            if (!/jwt|expired/i.test(String(err && err.message))) throw err;
+          }
+          if (!profile || profile.role !== 'admin') {
+            await window.UTCC_API.signOut();
+            saveSession(null);
+            applyAuthState();
+            showToast('เซสชันแอดมินหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+            return;
+          }
           const rows = await window.UTCC_API.listRegistrations();
           if (Array.isArray(rows)) {
             registrations = rows.map(r => ({

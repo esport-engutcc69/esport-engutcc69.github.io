@@ -45,6 +45,18 @@
     return Object.assign(h, extra || {});
   }
 
+  // session ของนักศึกษาเก็บแยกจากแอดมิน จะได้ไม่เขียนทับกัน
+  const STUDENT_KEY = 'utcc_eng_esports_sb_student_v1';
+
+  function loadStudentToken() {
+    try { return JSON.parse(localStorage.getItem(STUDENT_KEY)); } catch { return null; }
+  }
+
+  function studentHeaders(extra) {
+    const tok = loadStudentToken();
+    return headers(Object.assign({ Authorization: 'Bearer ' + (tok && tok.access_token) }, extra || {}));
+  }
+
   async function req(path, opts) {
     const res = await fetch(baseUrl() + path, opts);
     const text = await res.text();
@@ -103,21 +115,20 @@
     getStoredSession: loadToken,
 
     async ensureSession() {
-      const tok = loadToken();
+      const tok = loadStudentToken();
       if (tok && tok.user && tok.expires_at * 1000 > Date.now() + 60000) return;
-      saveToken(null);
       const data = await req('/auth/v1/signup', {
         method: 'POST',
-        headers: headers(),
+        headers: { apikey: cfg().SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({})
       });
-      saveToken(data);
+      localStorage.setItem(STUDENT_KEY, JSON.stringify(data));
     },
 
     // Evidence Upload (Private Bucket)
     async uploadEvidence(file) {
       await this.ensureSession();
-      const tok = loadToken();
+      const tok = loadStudentToken();
       if (!tok || !tok.user) throw new Error('กรุณาเข้าสู่ระบบก่อนอัปโหลดหลักฐาน');
       const bucket = cfg().EVIDENCE_BUCKET || 'evidence';
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -147,9 +158,10 @@
 
     // Registrations
     async submitRegistration(payload) {
+      await this.ensureSession();
       return req('/rest/v1/registrations', {
         method: 'POST',
-        headers: headers({ Prefer: 'return=representation' }),
+        headers: studentHeaders({ Prefer: 'return=representation' }),
         body: JSON.stringify(payload)
       });
     },
@@ -197,7 +209,7 @@
       await this.ensureSession();
       return req('/rest/v1/game_votes', {
         method: 'POST',
-        headers: headers({ Prefer: 'return=representation' }),
+        headers: studentHeaders({ Prefer: 'return=representation' }),
         body: JSON.stringify({
           student_id: studentId,
           game_id: gameId,
