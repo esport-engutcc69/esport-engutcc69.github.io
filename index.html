@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTCC Engineering Esports 2026 — Phase 1: ลงทะเบียน &amp; โหวตเกม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #800020;
+      --burgundy-dark: #630019;
+      --burgundy-soft: rgba(128, 0, 32, 0.08);
+      --burgundy-border: rgba(128, 0, 32, 0.25);
+      --bg-base: #f4f4f5;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-subtle: rgba(107, 114, 128, 0.09);
+      --glass-border: rgba(209, 213, 219, 0.65);
+      --shadow-soft: 0 6px 28px -10px rgba(24, 24, 27, 0.07);
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --radius-2xl: 26px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 10% 8%, rgba(209, 213, 219, 0.68) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(128, 0, 32, 0.06) 0px, transparent 42%),
+        radial-gradient(at 78% 88%, rgba(212, 212, 216, 0.72) 0px, transparent 50%),
+        radial-gradient(at 18% 82%, rgba(228, 228, 231, 0.65) 0px, transparent 45%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+    }
+
+    /* Glass surfaces (Tailwind equivalent: bg-gray-500/10 backdrop-blur-md border border-gray-300/30) */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .glass-subtle {
+      background: var(--glass-subtle);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(156, 163, 175, 0.28);
+    }
+
+    /* Header & Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(209, 213, 219, 0.6);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--burgundy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(128, 0, 32, 0.22);
+      transition: background 0.18s ease;
+    }
+    .brand-btn:hover .brand-logo { background: var(--burgundy-dark); }
+
+    .brand-title { font-size: 14px; font-weight: 700; color: var(--text-main); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-soft); }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(209, 213, 219, 0.9);
+      margin: 0 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: rgba(107, 114, 128, 0.1); color: var(--text-main); }
+    .nav-tab.active {
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      border-color: var(--burgundy-border);
+    }
+
+    .phase-pill {
+      display: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    @media (min-width: 960px) {
+      .phase-pill { display: inline-flex; }
+    }
+
+    .pending-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--burgundy);
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .mobile-nav {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid rgba(209, 213, 219, 0.45);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .mobile-nav { display: none; }
+    }
+
+    /* Main */
+    main { padding: 32px 0 80px; }
+    .fade-in { animation: fadeIn 0.24s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack-6 > * + * { margin-top: 24px; }
+    .stack-5 > * + * { margin-top: 20px; }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-2 > * + * { margin-top: 8px; }
+
+    .news-layout { position: relative; display: grid; gap: 24px; align-items: center; }
+    .news-kicker { margin-top: 20px; color: var(--burgundy); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .news-hero h1 { margin: 8px 0 12px; }
+    .news-brief { padding: 22px; border: 1px solid rgba(128,0,32,.18); border-radius: 20px; background: rgba(128,0,32,.045); }
+    .news-brief-label { font-size: 12px; color: var(--text-soft); margin-bottom: 10px; }
+    .news-brief strong { color: var(--burgundy); font-size: 20px; }
+    .news-brief p { margin: 8px 0 0; color: var(--text-muted); font-size: 14px; }
+    .news-rule { height: 1px; background: rgba(128,0,32,.16); margin: 16px 0; }
+    .news-brief small { color: var(--text-muted); font-size: 12px; }
+    @media (min-width: 800px) {
+      .news-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, 30%); gap: 32px; }
+    }
+    /* Hero */
+    .hero {
+      border-radius: var(--radius-2xl);
+      padding: 32px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .hero { padding: 48px 46px; }
+    }
+    .hero-glow {
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: rgba(128, 0, 32, 0.06);
+      filter: blur(55px);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 640px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--burgundy-soft);
+      border: 1px solid var(--burgundy-border);
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--burgundy); display: inline-block; }
+
+    .hero h1 {
+      margin: 18px 0 12px;
+      font-size: 32px;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 46px; }
+    }
+    .accent { color: var(--burgundy); }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    /* Featured phase announcement */
+    .hero.news-hero {
+      border: 2px solid #a22b49;
+      background: linear-gradient(115deg, #fff9f5 0%, #f8e8ed 60%, #efd0da 100%);
+      box-shadow: 0 5px 18px rgba(128, 0, 32, .14), inset 0 0 0 3px rgba(255, 255, 255, .65);
+      padding: 26px 24px;
+    }
+    .news-hero .hero-glow { background: rgba(160, 24, 65, .13); }
+    .news-hero h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; color: #790020; }
+    .news-hero .hero-badge, .news-hero .news-kicker { font-size: 11px; }
+    .news-hero .news-kicker { margin-top: 14px; }
+    .news-hero .hero-inner > p { font-size: 13px; margin-bottom: 16px; }
+    .news-hero .btn { font-size: 12px; padding: 9px 15px; }
+    .news-hero .news-brief { border: 1px solid #bc7287; background: rgba(255, 255, 255, .56); padding: 16px; }
+    .news-hero .news-brief strong { font-size: 17px; }
+    .news-hero .news-brief p { font-size: 12px; }
+    .news-hero .news-brief-label, .news-hero .news-brief small { font-size: 11px; }
+    @media (min-width: 640px) {
+      .hero.news-hero { padding: 32px 36px; }
+    }
+    /* White page and featured announcement banner */
+    body { background: #fff; }
+    .site-header { background: #fff; }
+    .hero.news-hero {
+      background: linear-gradient(110deg, #18243f 0%, #34304e 58%, #710c30 100%);
+      border: 1px solid #7f3152;
+      box-shadow: 0 6px 18px rgba(53, 20, 43, .14);
+      padding: 26px 28px;
+      isolation: isolate;
+    }
+    .news-hero .hero-glow { display: none; }
+    .news-hero .news-layout { display: block; position: relative; z-index: 1; }
+    .news-hero .hero-inner { max-width: 62%; }
+    .news-hero h1 { color: #fff; font-size: clamp(23px, 3vw, 34px); }
+    .news-hero .news-kicker { color: #f8c1d1; }
+    .news-hero .hero-badge { color: #ffe2eb; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+    .news-hero .dot { background: #ff9ab7; }
+    .news-hero .hero-inner > p { color: #eee5ed; }
+    .news-hero .btn-primary { background: #a71443; border-color: #e45a83; }
+    .news-hero .btn-glass { background: rgba(255,255,255,.1); color: white; border-color: rgba(255,255,255,.4); }
+    .news-hero .news-brief { margin-top: 16px; background: transparent; border: 0; padding: 0; }
+    .news-hero .news-brief-label, .news-hero .news-brief strong, .news-hero .news-rule { display: none; }
+    .news-hero .news-brief p, .news-hero .news-brief small { color: #e3d7e4; font-size: 11px; margin: 0; }
+    .banner-art { position: absolute; width: 38%; height: 100%; right: 0; top: 0; pointer-events: none; z-index: 0; }
+    @media (max-width: 639px) {
+      .hero.news-hero { padding: 22px 18px; }
+      .news-hero .hero-inner { max-width: 100%; }
+      .banner-art { opacity: .18; width: 60%; }
+    }
+    body { font-family: "Kanit", "Leelawadee UI", sans-serif; }
+    .news-hero .hero-inner { max-width: 72%; }
+    .news-hero h1 { font-family: "Kanit", "Leelawadee UI", sans-serif; font-weight: 700; font-size: clamp(38px, 6vw, 72px); margin: 10px 0 8px; line-height: 1.15; }
+    .news-hero .hero-inner > .news-note { color: #c9c9d0; font-size: 12px; max-width: none; margin: 0; }
+    @media (max-width: 639px) {
+      .news-hero .hero-inner { max-width: 100%; }
+      .news-hero .banner-art { opacity: .12; }
+    }
+    html:not(.admin-preview) [data-nav="admin"],
+    html:not(.admin-preview) .nav-divider,
+    html:not(.admin-preview) button[onclick="switchTab('admin')"] { display: none !important; }
+    .news-hero .news-actions { margin-top: 16px; }
+    .news-hero .news-actions .btn { color: #ffffff; text-shadow: 0 0 6px rgba(255, 255, 255, .85), 0 0 14px rgba(255, 255, 255, .55); background: #a71443; border-color: #e45a83; font-size: 20px; font-weight: 600; min-height: 56px; min-width: min(260px, 100%); padding: 12px 24px; border-radius: 14px; }
+    .news-hero .news-actions .btn:hover { background: #861034; }
+    html:not(.admin-preview) #tab-overview .stat-card:has(#stat-total-reg),
+    html:not(.admin-preview) #tab-overview .stat-card:has(#stat-approved),
+    html:not(.admin-preview) #tab-overview .stat-card:has(#stat-total-votes) { display: none; }
+    html:not(.admin-preview) #tab-overview .grid-4 { grid-template-columns: minmax(0, 1fr); }
+    html:not(.admin-preview) #tab-overview > .grid-4 { display: none; }
+    .podium-section { border-radius: 22px; padding: 22px; }
+    .podium-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .podium-kicker { color: var(--burgundy); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+    .podium-heading h2 { font-size: 24px; margin: 2px 0 0; font-weight: 600; }
+    .podium-live { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #666; }
+    .podium-stage { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; align-items: end; }
+    .podium-place { min-width: 0; text-align: center; --tone: #697586; --tint: #f1f4f8; --line: #b4becb; }
+    .podium-place.first { --tone: #8c5900; --tint: #fff2ca; --line: #d6a33c; }
+    .podium-place.third { --tone: #92502d; --tint: #fbe7d8; --line: #c58b67; }
+    .podium-game { border: 1px solid var(--line); background: linear-gradient(150deg, #fff, var(--tint)); border-radius: 15px; padding: 14px 6px; min-height: 105px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .podium-game strong { font-size: clamp(13px, 2vw, 22px); overflow-wrap: anywhere; line-height: 1.25; }
+    .podium-platform { font-size: 11px; color: #52525b; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; background: #fff; }
+    .podium-step { margin-top: 5px; border-radius: 10px 10px 3px 3px; background: var(--tint); border: 1px solid var(--line); color: var(--tone); font-size: 18px; font-weight: 600; height: 45px; display: grid; place-items: center; }
+    .first .podium-step { height: 72px; font-size: 22px; }
+    .second .podium-step { height: 55px; }
+    .podium-medal { color: var(--tone); font-size: 12px; font-weight: 600; }
+    @media (max-width: 480px) {
+      .podium-section { padding: 14px 10px; }
+      .podium-stage { gap: 6px; }
+      .podium-heading h2 { font-size: 19px; }
+      .podium-game { padding: 9px 3px; }
+      .podium-live { font-size: 10px; }
+    }
+    .podium-section { max-width: 620px; margin-left: auto; margin-right: auto; padding: 16px 20px; }
+    .podium-heading { margin-bottom: 12px; }
+    .podium-heading h2 { font-size: 19px; margin: 0; }
+    .podium-stage { max-width: 520px; margin: 0 auto; gap: 8px; }
+    .podium-game { min-height: 68px; padding: 8px 4px; gap: 4px; }
+    .podium-game strong { font-size: clamp(13px, 2vw, 17px); }
+    .podium-platform { font-size: 10px; padding: 1px 7px; }
+    .podium-step { height: 34px; font-size: 22px; margin-top: 3px; }
+    .second .podium-step { height: 62px; }
+    .first .podium-step { height: 96px; font-size: 28px; }
+    @media (max-width: 480px) {
+      .podium-section { padding: 12px 10px; }
+      .podium-stage { gap: 5px; }
+    }
+    /* Softer page surfaces */
+    :root {
+      --bg-base: #d9d9d9;
+      --glass-bg: #e5e5e5;
+      --glass-subtle: #d3d3d3;
+      --glass-border: #bfbfbf;
+      --text-main: #262626;
+      --text-muted: #525252;
+      --text-soft: #626262;
+    }
+    body { background: var(--bg-base); }
+    .site-header { background: #d1d1d1; }
+    .glass-subtle { background: var(--glass-subtle); }
+    .glass-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    /* Translucent charcoal page background */
+    html { background: #303030; }
+    body { background: rgba(23, 24, 24, .92); }
+    .site-header { background: rgba(28, 29, 29, .92); border-bottom-color: #383a3a; }
+    .site-header .brand-btn, .site-header .nav-tab { color: #e3e3e3; }
+    .site-header .nav-tab.active { color: #ffc5d5; background: rgba(160, 32, 70, .3); }
+    .site-header .phase-pill { color: #d0d0d0; }
+    .site-header .nav-divider { background: #505050; }
+    .tab-panel > .section-head h2 { color: #ededed; }
+    .tab-panel > .section-head p { color: #bcbcbc; }
+    .site-header .brand-title { color: #ffffff; }
+    .site-header .brand-sub { color: #c9c9c9; }
+    .site-header .phase-pill {
+      background: #383838;
+      border: 1px solid #666666;
+      color: #f0f0f0;
+      font-weight: 500;
+    }
+    .phase-image { display: block; width: 100%; height: auto; margin: 0 0 10px; border-radius: 10px; }
+    .phase-card p { font-size: 11px; line-height: 1.45; }
+    .phase-question {
+      aspect-ratio: 320 / 135;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(120deg, #242330, #68253f);
+      color: #f2bdd0;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 700;
+      line-height: 1;
+    }
+    #tab-overview, #tab-register, #tab-vote { padding-top: 24px; }
+    .site-header .nav-tab.active {
+      color: #eeeeee;
+      background: #414141;
+      border-color: #595959;
+    }
+    @media (max-width: 639px) {
+      #tab-overview, #tab-register, #tab-vote { padding-top: 16px; }
+    }
+    .podium-section { width: 100%; max-width: none; margin-left: 0; margin-right: 0; padding: 14px 12px; }
+    .podium-stage { max-width: none; gap: 5px; }
+    .podium-game { min-height: 58px; padding: 6px 2px; }
+    .podium-game strong { font-size: 12px; }
+    .podium-platform { font-size: 9px; padding: 1px 5px; }
+    .podium-step { height: 28px; font-size: 18px; }
+    .second .podium-step { height: 46px; }
+    .first .podium-step { height: 70px; font-size: 23px; }
+    @media (min-width: 768px) {
+      .podium-section { width: calc((100% - 28px) / 3); }
+    }
+    /* Phase images follow the current phase */
+    .phase-card:not(.active-phase) .phase-image { filter: grayscale(1); opacity: .78; }
+    .phase-card.active-phase .phase-image { filter: none; opacity: 1; }
+    .podium-heading { margin-bottom: 10px; }
+    .trophy-art { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .podium-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; align-items: start; }
+    .podium-stage .podium-game { background: none; border: 0; min-height: 0; padding: 3px 2px; gap: 2px; }
+    .podium-stage .podium-game strong { font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+    .podium-stage .podium-platform { background: transparent; border: 0; color: #555; font-size: 10px; padding: 0; }
+    #tab-vote > div .section-head h2 { color: #f2f2f2; }
+    #tab-vote > div .section-head p { color: #c6c6c6; }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--burgundy);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(128, 0, 32, 0.2);
+    }
+    .btn-primary:hover { background: var(--burgundy-dark); }
+    .btn-glass {
+      background: rgba(107, 114, 128, 0.08);
+      border-color: rgba(156, 163, 175, 0.45);
+      color: var(--text-main);
+    }
+    .btn-glass:hover { background: rgba(107, 114, 128, 0.15); }
+    .btn-dark { background: #18181b; color: #fff; }
+    .btn-dark:hover { background: #27272a; }
+    .btn-sm { padding: 7px 12px; border-radius: 10px; font-size: 12px; }
+    .btn-xs { padding: 6px 10px; border-radius: 8px; font-size: 11.5px; }
+    .btn-approve { background: #059669; color: #fff; }
+    .btn-approve:hover { background: #047857; }
+    .btn-reject-soft { background: var(--burgundy-soft); color: var(--burgundy); border-color: rgba(128, 0, 32, 0.16); }
+    .btn-reject-soft:hover { background: var(--burgundy); color: #fff; }
+    .btn-full { width: 100%; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 960px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .grid-5 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 960px) { .grid-5 { grid-template-columns: repeat(5, 1fr); } }
+
+    .vote-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 960px) { .vote-layout { grid-template-columns: 7fr 5fr; } }
+
+    /* Cards & Stats */
+    .stat-card { border-radius: var(--radius-lg); padding: 18px 20px; }
+    .stat-label { font-size: 12px; color: var(--text-soft); font-weight: 500; }
+    .stat-value { font-size: 28px; font-weight: 700; color: var(--text-main); margin-top: 6px; line-height: 1.15; }
+    .stat-sub { font-size: 11px; color: var(--text-soft); margin-top: 4px; }
+
+    .phase-card { border-radius: var(--radius-lg); padding: 20px; }
+    .phase-card.active-phase { border-color: rgba(128, 0, 32, 0.32); }
+    .phase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .phase-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-soft); }
+    .phase-card h3 { margin: 0 0 6px; font-size: 14px; }
+    .phase-card p { margin: 0; font-size: 12px; color: var(--text-soft); }
+
+    /* Forms */
+    .section-head h2 { margin: 0; font-size: 24px; letter-spacing: -0.015em; }
+    .section-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--text-soft); }
+
+    .form-card { border-radius: var(--radius-xl); padding: 26px; }
+    @media (min-width: 640px) { .form-card { padding: 32px; } }
+    .max-w-form { max-width: 760px; margin: 0 auto; }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #3f3f46;
+      margin-bottom: 6px;
+    }
+    .req { color: var(--burgundy); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(209, 213, 219, 0.85);
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.14);
+    }
+    .field-hint { font-size: 11px; color: var(--text-soft); margin: 4px 0 0; }
+    .contact-group { display: flex; gap: 8px; }
+    .contact-group .select { width: 112px; flex-shrink: 0; }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      border-radius: 16px;
+      border: 2px dashed rgba(161, 161, 170, 0.7);
+      background: rgba(107, 114, 128, 0.04);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .dropzone:hover { background: rgba(107, 114, 128, 0.08); border-color: var(--burgundy-border); }
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e4e4e7;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .preview-img {
+      max-height: 240px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e4e4e7;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      object-fit: contain;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-footer {
+      padding-top: 16px;
+      border-top: 1px solid rgba(228, 228, 231, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-pending { background: rgba(245, 158, 11, 0.16); color: #92400e; }
+    .badge-approved { background: rgba(16, 185, 129, 0.15); color: #065f46; }
+    .badge-rejected { background: rgba(128, 0, 32, 0.11); color: var(--burgundy); }
+    .badge-solid { background: var(--burgundy); color: #fff; }
+    .badge-neutral { background: rgba(228, 228, 231, 0.85); color: var(--text-soft); }
+
+    /* Voting options */
+    .game-option {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .game-option:hover { background: rgba(255, 255, 255, 0.9); }
+    .game-option.selected {
+      background: rgba(128, 0, 32, 0.07);
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 1px rgba(128, 0, 32, 0.25);
+    }
+    .game-option.span-2 { grid-column: 1 / -1; }
+    .game-title { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .game-option.selected .game-title { color: var(--burgundy); }
+    .game-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 500;
+      background: rgba(107, 114, 128, 0.12);
+      color: var(--text-soft);
+    }
+    .game-genre { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+    .radio-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 2px solid #d4d4d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .game-option.selected .radio-dot { border-color: var(--burgundy); }
+    .game-option.selected .radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--burgundy);
+    }
+
+    /* Progress bars */
+    .bar-row { margin-bottom: 14px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(107, 114, 128, 0.12);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: rgba(113, 113, 122, 0.65);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar-fill.leader { background: var(--burgundy); }
+
+    /* Chip tags */
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      color: #3f3f46;
+    }
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      color: #3f3f46;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: #e4e4e7; }
+
+    /* Admin Table */
+    .table-card { border-radius: var(--radius-xl); overflow: hidden; }
+    .table-toolbar {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(228, 228, 231, 0.8);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: rgba(107, 114, 128, 0.1);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { background: rgba(107, 114, 128, 0.18); }
+    .filter-btn.active { background: var(--burgundy); color: #fff; }
+    .search-input { width: 100%; max-width: 260px; padding: 8px 12px; font-size: 12.5px; }
+
+    .table-wrap { display: none; overflow-x: auto; }
+    @media (min-width: 768px) { .table-wrap { display: block; } }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead tr {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      background: rgba(107, 114, 128, 0.05);
+      border-bottom: 1px solid rgba(228, 228, 231, 0.8);
+    }
+    th, td { padding: 14px 16px; font-size: 13px; vertical-align: middle; }
+    tbody tr { border-bottom: 1px solid rgba(228, 228, 231, 0.65); transition: background 0.14s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.42); }
+
+    .mobile-cards { display: block; }
+    @media (min-width: 768px) { .mobile-cards { display: none; } }
+    .mobile-card-item { padding: 16px; border-bottom: 1px solid rgba(228, 228, 231, 0.7); }
+    .mobile-card-item:last-child { border-bottom: none; }
+
+    .empty-state { padding: 48px 16px; text-align: center; font-size: 13.5px; color: var(--text-soft); }
+
+    /* Summary vote mini card */
+    .vote-mini {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(228, 228, 231, 0.9);
+    }
+    .vote-mini.leader {
+      background: rgba(128, 0, 32, 0.06);
+      border-color: rgba(128, 0, 32, 0.3);
+    }
+
+    /* Status Checker */
+    .status-checker {
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+    .status-checker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-form { display: flex; gap: 8px; width: 100%; max-width: 340px; }
+    .status-result {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(228, 228, 231, 0.85);
+    }
+    .reason-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--burgundy);
+      background: rgba(128, 0, 32, 0.06);
+      border: 1px solid rgba(128, 0, 32, 0.16);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(9, 9, 11, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(209, 213, 219, 0.8);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box.sm { max-width: 440px; padding: 24px; }
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body-img {
+      padding: 20px;
+      background: #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body-img img {
+      max-height: 60vh;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e4e4e7;
+      background: #fff;
+      object-fit: contain;
+    }
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid #e4e4e7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .icon-close:hover { background: #e4e4e7; color: var(--text-main); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(24, 24, 27, 0.92);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand-btn" onclick="switchTab('overview')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <path d="M6 12h4M8 10v4" />
+            <circle cx="15" cy="11" r=".9" fill="currentColor" />
+            <circle cx="17.5" cy="13" r=".9" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ENG UTCC Esports</div>
+          <div class="brand-sub">คณะวิศวกรรมศาสตร์ ม.หอการค้าไทย</div>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="เมนูหลัก">
+        <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
+        <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
+        <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+        <div class="nav-divider"></div>
+        <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          แอดมิน
+          <span id="nav-pending-badge" class="pending-badge hidden">0</span>
+        </button>
+      </nav>
+
+      <span class="phase-pill glass-subtle">Phase 1 · Registration &amp; Voting</span>
+    </div>
+
+    <div class="mobile-nav">
+      <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
+      <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
+      <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+      <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
+        แอดมิน
+        <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel stack-6 fade-in">
+      <article class="hero glass-card news-hero" aria-labelledby="news-title">
+        <div class="hero-glow"></div>
+        <svg class="banner-art" viewBox="0 0 340 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="pad-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3c1d2"/><stop offset=".5" stop-color="#ae456d"/><stop offset="1" stop-color="#681a48"/></linearGradient>
+            <radialGradient id="pad-halo"><stop stop-color="#f171a2" stop-opacity=".5"/><stop offset="1" stop-color="#f171a2" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="180" cy="120" r="116" fill="url(#pad-halo)"/>
+          <g fill="none" stroke="#f3a0bc" opacity=".42">
+            <circle cx="180" cy="120" r="91"/><circle cx="180" cy="120" r="104" stroke-dasharray="3 8"/>
+            <path d="M12 188L320 44M34 211L331 72"/>
+          </g>
+          <g fill="#ffd2df">
+            <path d="M49 43l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM285 166l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+            <circle cx="89" cy="27" r="2"/><circle cx="303" cy="48" r="3"/><circle cx="42" cy="149" r="2"/>
+          </g>
+          <g transform="translate(18 0) rotate(-12 160 120)">
+            <path d="M91 77 Q104 65 128 77 L194 77 Q220 66 232 84 Q247 109 251 154 Q253 173 238 176 Q229 178 218 162 L195 137 L129 137 L105 162 Q94 177 81 173 Q68 169 72 149 Q77 102 91 77Z" fill="#321a3d" stroke="#f2a3bf" stroke-width="3"/>
+            <path d="M91 77 Q104 65 128 77 L194 77 Q220 66 232 84 Q244 105 246 141 L216 145 L195 128 L129 128 L104 146 L77 140 Q81 95 91 77Z" fill="url(#pad-body)"/>
+            <path d="M105 91h10v9h10v10h-10v10h-10v-10H95v-10h10z" fill="#35213d" stroke="#ffc4d7"/>
+            <g fill="#482342" stroke="#ffbfd4" stroke-width="1.5"><circle cx="213" cy="90" r="5"/><circle cx="225" cy="102" r="5"/><circle cx="201" cy="102" r="5"/><circle cx="213" cy="114" r="5"/></g>
+            <g fill="#34203c" stroke="#e79cb6" stroke-width="2"><circle cx="140" cy="120" r="10"/><circle cx="183" cy="120" r="10"/></g>
+            <path d="M153 92h17" stroke="#ffe4ed" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="news-layout">
+          <div class="hero-inner">
+            <div class="hero-badge"><span class="dot"></span> ข่าวประจำเฟส</div>
+            <h1 id="news-title"></h1>
+            <p class="news-note" id="news-note"></p>
+            <div class="btn-row news-actions"><button type="button" class="btn btn-primary" onclick="switchTab('vote')">โหวตเกมที่อยากแข่ง</button></div>
+          </div>
+        </div>      </article>
+      <div class="grid-4">
+        <div class="stat-card glass-card">
+          <div class="stat-label">ผู้ลงทะเบียนทั้งหมด</div>
+          <div id="stat-total-reg" class="stat-value tabular-nums">0</div>
+          <div class="stat-sub">เฉพาะคณะวิศวกรรมศาสตร์</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">อนุมัติแล้ว</div>
+          <div id="stat-approved" class="stat-value tabular-nums">0</div>
+          <div id="stat-pending-hint" class="stat-sub" style="color: #800020;">รอตรวจสอบ 0 คน</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">จำนวนโหวตเกม</div>
+          <div id="stat-total-votes" class="stat-value tabular-nums">0</div>
+          <div class="stat-sub">1 รหัสนักศึกษา / 1 สิทธิ์</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">เกมอันดับ 1 ตอนนี้</div>
+          <div id="stat-top-game" class="stat-value accent" style="font-size: 22px; margin-top: 10px;">-</div>
+          <div id="stat-top-game-pct" class="stat-sub">0% ของคะแนนโหวต</div>
+        </div>
+      </div>
+
+
+
+      <div class="grid-3">
+        <div class="phase-card glass-card active-phase">
+          <div class="phase-head">
+            <span class="phase-tag accent">Phase 1</span>
+            <span class="badge badge-solid">กำลังเปิด</span>
+          </div>
+<svg class="phase-image" viewBox="0 0 320 135" role="img" aria-label="ภาพประกอบการโหวตเกม" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg0" x2="1" y2="1"><stop stop-color="#242330"/><stop offset="1" stop-color="#68253f"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#ffe0a5"/><stop offset="1" stop-color="#b56c38"/></linearGradient></defs><rect width="320" height="135" rx="12" fill="url(#bg0)"/><g stroke="#dc8ca7" opacity=".18"><path d="M0 107h320M0 118h320M0 129h320M35 135l55-46m18 46 23-46m47 46-10-46m68 46-39-46m98 46-65-46"/></g><g fill="#f0a3bc" opacity=".7"><circle cx="28" cy="29" r="2"/><circle cx="283" cy="32" r="2"/><path d="M51 51l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM270 65l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><g transform="translate(70 22) rotate(-10 76 45)"><rect x="28" y="5" width="98" height="80" rx="9" fill="#272331" stroke="#d987a3" stroke-width="2"/><path d="M43 24h50M43 37h34M43 50h40" stroke="#d9a9b9" stroke-width="4" stroke-linecap="round"/><rect x="89" y="42" width="25" height="25" rx="5" fill="#a72f57"/><path d="M95 54l5 5 9-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(153 58) rotate(10 45 25)"><path d="M15 4 Q25 0 35 6h30q14-8 20 4l10 30q2 11-9 12L66 37H35L17 52Q4 53 6 40z" fill="#a83b64" stroke="#efacc5" stroke-width="2"/><path d="M20 14v16m-8-8h16" stroke="#432337" stroke-width="5"/><g fill="#f2b4cd"><circle cx="75" cy="16" r="4"/><circle cx="84" cy="23" r="4"/><circle cx="67" cy="23" r="4"/><circle cx="75" cy="30" r="4"/></g></g></svg>
+                    <h3>ลงทะเบียน &amp; โหวตเกม</h3>
+          <p>ยืนยันสิทธิ์นักศึกษาคณะวิศวะฯ พร้อมโหวตคัดเลือกเกมหลักที่จะใช้แข่งขัน</p>
+        </div>
+        <div class="phase-card glass-subtle">
+          <div class="phase-head">
+            <span class="phase-tag">Phase 2</span>
+            <span class="badge badge-neutral">เร็วๆ นี้</span>
+          </div>
+<svg class="phase-image" viewBox="0 0 320 135" role="img" aria-label="ภาพประกอบการสมัครทีม" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg1" x2="1" y2="1"><stop stop-color="#242330"/><stop offset="1" stop-color="#68253f"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#ffe0a5"/><stop offset="1" stop-color="#b56c38"/></linearGradient></defs><rect width="320" height="135" rx="12" fill="url(#bg1)"/><g stroke="#dc8ca7" opacity=".18"><path d="M0 107h320M0 118h320M0 129h320M35 135l55-46m18 46 23-46m47 46-10-46m68 46-39-46m98 46-65-46"/></g><g fill="#f0a3bc" opacity=".7"><circle cx="28" cy="29" r="2"/><circle cx="283" cy="32" r="2"/><path d="M51 51l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM270 65l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><g transform="translate(51 31)"><rect width="90" height="57" rx="6" fill="#242430" stroke="#d77a9c" stroke-width="2"/><rect x="6" y="6" width="78" height="43" rx="3" fill="#713451"/><path d="M18 39l18-18 13 10 17-19" fill="none" stroke="#e69cba" stroke-width="3"/><path d="M45 57v11m-19 1h38" stroke="#c58ba1" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(143 20)"><rect width="112" height="70" rx="7" fill="#242430" stroke="#eea6c0" stroke-width="2"/><rect x="7" y="7" width="98" height="54" rx="3" fill="#61314c"/><g fill="#f2b4cd"><circle cx="34" cy="27" r="8"/><circle cx="57" cy="23" r="9"/><circle cx="80" cy="27" r="8"/><path d="M20 49q0-14 14-14t14 14m-5 0q0-18 14-18t15 18m-5 0q0-14 14-14t14 14"/></g><path d="M56 70v13m-24 1h48" stroke="#d39ab0" stroke-width="4" stroke-linecap="round"/></g></svg>
+                    <h3>ประกาศเกม &amp; สมัครทีม</h3>
+          <p>สรุปเกมที่คะแนนสูงสุด เปิดรับสมัครรายชื่อทีม และแบ่งสายการแข่งขัน</p>
+        </div>
+        <div class="phase-card glass-subtle" aria-label="Phase 3">
+          <div class="phase-head">
+            <span class="phase-tag">Phase 3</span>
+            <span class="badge badge-neutral">Coming Soon</span>
+          </div>
+          <div class="phase-image phase-question" aria-hidden="true">?</div>
+          <h3>Coming Soon</h3>
+          
+        </div>
+      </div>
+
+      <section class="podium-section glass-card" aria-labelledby="podium-title">
+        <div class="podium-heading">
+          <h2 id="podium-title">เกมที่กำลังนำ</h2>
+
+        </div>
+        <svg class="trophy-art" viewBox="0 0 320 190" role="img" aria-label="ถ้วยรางวัลบนแท่นอันดับ 2 1 และ 3" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="trophy-gold" x2=".8" y2="1"><stop stop-color="#fff0a0"/><stop offset=".45" stop-color="#ffc431"/><stop offset="1" stop-color="#e89712"/></linearGradient>
+    <linearGradient id="trophy-silver" x2=".8" y2="1"><stop stop-color="#eef5ff"/><stop offset=".5" stop-color="#bbc9dc"/><stop offset="1" stop-color="#8b9bb4"/></linearGradient>
+    <linearGradient id="trophy-bronze" x2=".8" y2="1"><stop stop-color="#ffd39b"/><stop offset=".5" stop-color="#ed9147"/><stop offset="1" stop-color="#b85b2c"/></linearGradient>
+    <linearGradient id="trophy-stage" x2=".8" y2="1"><stop stop-color="#c7c5ff"/><stop offset="1" stop-color="#8889e5"/></linearGradient>
+    <symbol id="trophy-shape" viewBox="0 0 80 100">
+      <path d="M15 13H4q-1 28 24 35M65 13h11q1 28-24 35" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 5h52l-5 32q-3 16-17 23v21h13l5 10v5H18v-5l5-10h13V60Q22 53 19 37z" fill="currentColor"/>
+      <path d="M23 12h9l3 36q-10-5-12-36z" fill="#fff" opacity=".28"/>
+      <path d="M16 7h48M24 85h32" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+  <rect width="320" height="190" rx="14" fill="#f0eff9"/>
+  <ellipse cx="160" cy="174" rx="139" ry="8" fill="#d4d1ed"/>
+  <g fill="#c6c3e8" opacity=".75">
+    <path d="M46 163Q15 124 17 91q18 15 21 37-17-13-26-13 6 18 29 25-12-24-6-42 13 17 11 44 0-26 11-38 5 24-11 59z"/>
+    <path d="M274 163q31-39 29-72-18 15-21 37 17-13 26-13-6 18-29 25 12-24 6-42-13 17-11 44 0-26-11-38-5 24 11 59z"/>
+  </g>
+  <g fill="#eeb94a"><circle cx="66" cy="42" r="2"/><circle cx="103" cy="24" r="2"/><circle cx="229" cy="35" r="2"/><circle cx="263" cy="55" r="2"/></g>
+  <g fill="#8588df"><circle cx="48" cy="67" r="2"/><circle cx="196" cy="17" r="2"/><circle cx="245" cy="49" r="2"/></g>
+  <g fill="#df8762"><circle cx="85" cy="55" r="2"/><circle cx="218" cy="19" r="2"/></g>
+  <use href="#trophy-shape" x="42" y="55" width="68" height="85" style="color:#aabbd2"/>
+  <use href="#trophy-shape" x="119" y="9" width="82" height="103" style="color:#f5b51d"/>
+  <use href="#trophy-shape" x="212" y="80" width="65" height="73" style="color:#dc8242"/>
+  <path d="M35 137h79v37H35zM114 112h92v62h-92zM206 150h79v24h-79z" fill="url(#trophy-stage)"/>
+  <path d="M33 136h83v6H33zM112 111h96v6h-96zM204 149h83v6h-83z" fill="#a3a0ef"/>
+  <g fill="#fff" opacity=".9"><circle cx="74" cy="157" r="11"/><circle cx="160" cy="145" r="14"/><circle cx="246" cy="163" r="9"/></g>
+  <g fill="#5579cf" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle"><text x="74" y="162" font-size="15">2</text><text x="160" y="151" font-size="20">1</text><text x="246" y="168" font-size="13">3</text></g>
+</svg>
+        <div class="podium-stage" id="game-podium" aria-live="polite"></div>
+      </section>
+
+
+      <div class="status-checker glass-card hidden">
+        <div class="status-checker-row">
+          <div>
+            <h3 style="margin:0; font-size:14px;">ตรวจสอบสถานะการลงทะเบียน</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-soft);">กรอกรหัสนักศึกษาเพื่อดูผลการตรวจสอบจากทีมงาน</p>
+          </div>
+          <form class="status-form" onsubmit="handleCheckStatus(event)">
+            <input id="status-search-id" class="input" type="text" inputmode="numeric" data-student-id minlength="13" maxlength="13" pattern="[0-9]{13}" title="กรอกรหัสนักศึกษาเป็นตัวเลข 13 หลัก" required placeholder="เช่น 2410711102000" />
+            <button type="submit" class="btn btn-dark btn-sm" style="flex-shrink:0;">ตรวจสอบ</button>
+          </form>
+        </div>
+        <div id="status-result-box" class="status-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REGISTER ==================== -->
+    <section id="tab-register" class="tab-panel max-w-form stack-5 fade-in hidden">
+      <div class="section-head">
+        <h2>ลงทะเบียนยืนยันตัวตน</h2>
+        <p>กรอกข้อมูลนักศึกษาคณะวิศวกรรมศาสตร์ ม.หอการค้าไทย และแนบหลักฐานเพื่อให้ทีมงานตรวจสอบสิทธิ์</p>
+      </div>
+
+      <div id="register-success-card" class="form-card glass-card hidden stack-4" style="border-color: rgba(128, 0, 32, 0.3);">
+        <div>
+          <span class="badge badge-pending">รอแอดมินตรวจสอบ (Pending)</span>
+          <h3 style="margin:10px 0 4px; font-size:18px;">ส่งข้อมูลลงทะเบียนเรียบร้อยแล้ว</h3>
+          <p id="register-success-desc" style="margin:0; font-size:13px; color:var(--text-muted);"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="switchTab('vote')">ไปหน้าโหวตเกมต่อ</button>
+          <button class="btn btn-glass btn-sm" onclick="resetRegisterForm()">ลงทะเบียนเพิ่มอีกรายชื่อ</button>
+          <button class="btn btn-glass btn-sm" onclick="switchTab('admin')">ดูในหน้าแอดมิน (ทดสอบ)</button>
+        </div>
+      </div>
+
+      <form id="register-form" class="form-card glass-card stack-5" onsubmit="handleRegisterSubmit(event)">
+        <div class="grid-2">
+          <div class="field">
+            <label>ชื่อ-นามสกุล (ภาษาไทย) <span class="req">*</span></label>
+            <input name="fullName" class="input" required type="text" placeholder="เช่น ธนกร พงศ์วิสุทธิ์" />
+          </div>
+          <div class="field">
+            <label>ชื่อเล่น (ภาษาไทย) <span class="req">*</span></label>
+            <input name="nickname" class="input" required type="text" placeholder="เช่น นนท์" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>รหัสนักศึกษา <span class="req">*</span></label>
+            <input name="studentId" class="input tabular-nums" required type="text" inputmode="numeric" data-student-id minlength="13" maxlength="13" pattern="[0-9]{13}" title="กรอกรหัสนักศึกษาเป็นตัวเลข 13 หลัก" placeholder="เช่น 2410711102000" />
+            
+          </div>
+          <div class="field">
+            <label>ชั้นปี <span class="req">*</span></label>
+            <select name="year" class="select" required>
+              <option value="">เลือกชั้นปี</option>
+              <option value="ปี 1">ปี 1</option>
+              <option value="ปี 2">ปี 2</option>
+              <option value="ปี 3">ปี 3</option>
+              <option value="ปี 4">ปี 4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>สาขาวิชา <span class="req">*</span></label>
+            <select name="major" class="select" required>
+              <option value="">เลือกสาขาวิชา</option>
+              <option value="วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์">วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์</option>
+              <option value="วิศวกรรมไฟฟ้า">วิศวกรรมไฟฟ้า</option>
+              <option value="วิศวกรรมอุตสาหการ">วิศวกรรมอุตสาหการ</option>
+              <option value="วิศวกรรมโลจิสติกส์">วิศวกรรมโลจิสติกส์</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ช่องทางติดต่อ (Discord / Line / IG) <span class="req">*</span></label>
+            <div class="contact-group">
+              <select name="contactType" class="select">
+                <option value="Discord">Discord</option>
+                <option value="Line">Line</option>
+                <option value="IG">IG</option>
+              </select>
+              <input name="contactHandle" class="input" required type="text" placeholder="เช่น @non_utcc" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>อัปโหลดหลักฐาน (บัตรนักศึกษา หรือ ภาพแคปหน้าจอจากแอป UTCC) <span class="req">*</span></label>
+          <p class="field-hint" style="margin:0 0 8px;">ต้องเห็นชัดเจนว่าเป็นนักศึกษาคณะวิศวกรรมศาสตร์ · รองรับไฟล์ JPG, PNG (ไม่เกิน 5 MB)</p>
+
+          <div class="dropzone">
+            <input id="evidence-input" type="file" accept="image/jpeg,image/png" onchange="handleEvidenceChange(event)" />
+            <div id="upload-placeholder">
+              <div class="upload-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div style="font-size:13.5px; font-weight:500;">คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่</div>
+              <div style="font-size:11px; color:var(--text-soft); margin-top:4px;">JPG / PNG เท่านั้น</div>
+            </div>
+
+            <div id="upload-preview-wrap" class="hidden">
+              <img id="upload-preview-img" class="preview-img" src="" alt="ตัวอย่างหลักฐาน" />
+              <div style="margin-top:10px; font-size:12px; color:var(--text-muted);">
+                <span id="upload-file-name"></span> ·
+                <button type="button" class="link-btn" onclick="clearEvidence(event)">เปลี่ยน/ลบรูป</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <span style="font-size:11px; color:var(--text-soft);">หมายเหตุ: ข้อมูลนี้จะไม่มีการเผยแพร่ อยู่ภายใต้การดูแลของคณะกรรมการนักศึกษา คณะวิศวกรรมศาสตร์ ปี 69</span>
+          <button type="submit" class="btn btn-primary">ส่งข้อมูลเพื่อตรวจสอบ</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== TAB 3: VOTE ==================== -->
+    <section id="tab-vote" class="tab-panel stack-6 fade-in hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+        <div class="section-head">
+          <h2>โหวตเกมที่อยากแข่งขัน</h2>
+          <p>จำกัดสิทธิ์ 1 รหัสนักศึกษา โหวตได้ 1 ครั้ง ผลคะแนนอัปเดตแบบเรียลไทม์</p>
+        </div>
+        <div class="glass-subtle" style="padding:7px 14px; border-radius:12px; font-size:12px; color:var(--text-muted); display:inline-flex; align-items:center; gap:8px;">
+          <span class="dot"></span>
+          โหวตทั้งหมด <strong id="vote-header-total" class="tabular-nums" style="color:var(--text-main);">0</strong> เสียง
+        </div>
+      </div>
+
+      <div class="vote-layout">
+        <form id="vote-form" class="form-card glass-card stack-5" onsubmit="handleVoteSubmit(event)">
+          <div class="field">
+            <label>รหัสนักศึกษา (เพื่อยืนยันสิทธิ์ 1 คน / 1 โหวต) <span class="req">*</span></label>
+            <input id="vote-student-id" class="input tabular-nums" required type="text" inputmode="numeric" data-student-id minlength="13" maxlength="13" pattern="[0-9]{13}" title="กรอกรหัสนักศึกษาเป็นตัวเลข 13 หลัก" placeholder="เช่น 2410711102000" />
+          </div>
+
+          <div class="field">
+            <label>เลือกเกมที่ต้องการ <span class="req">*</span></label>
+            <div id="vote-options-grid" class="grid-2" style="gap:12px;"></div>
+            <div id="other-game-wrap" class="hidden" style="margin-top:10px;">
+              <input id="other-game-input" class="input" type="text" placeholder="ระบุชื่อเกมที่ต้องการเสนอ เช่น Counter-Strike 2, TFT, Dota 2" style="border-color: var(--burgundy-border);" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">ยืนยันการโหวต</button>
+        </form>
+
+        <div class="form-card glass-card stack-5">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0; font-size:15px;">ผลโหวตแบบเรียลไทม์</h3>
+            <span style="font-size:11px; color:var(--text-soft);">อัปเดตทันที</span>
+          </div>
+          <div id="vote-live-bars"></div>
+
+          <div id="vote-suggestions-box" class="hidden" style="padding-top:14px; border-top:1px solid rgba(228,228,231,0.85);">
+            <div style="font-size:12px; font-weight:500; color:var(--text-muted); margin-bottom:8px;">เกมที่มีการเสนอเพิ่มเติม</div>
+            <div id="vote-suggestions-list" class="chip-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMIN ==================== -->
+    <section id="tab-admin" class="tab-panel stack-6 fade-in hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+        <div class="section-head">
+          <div style="font-size:11px; font-weight:600; color:var(--burgundy); margin-bottom:4px;">ADMIN DASHBOARD · PHASE 1</div>
+          <h2>จัดการคำขอยืนยันตัวตน &amp; สรุปผลโหวต</h2>
+        </div>
+        <button class="btn btn-glass btn-sm" onclick="resetDemoData()">รีเซ็ตข้อมูลตัวอย่าง (Demo)</button>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card glass-card">
+          <div class="stat-label">รอตรวจสอบ</div>
+          <div id="adm-kpi-pending" class="stat-value tabular-nums" style="color:#b45309;">0</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">อนุมัติแล้ว</div>
+          <div id="adm-kpi-approved" class="stat-value tabular-nums" style="color:#047857;">0</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">ปฏิเสธ</div>
+          <div id="adm-kpi-rejected" class="stat-value tabular-nums accent">0</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-label">ผู้โหวตเกมทั้งหมด</div>
+          <div id="adm-kpi-votes" class="stat-value tabular-nums">0</div>
+        </div>
+      </div>
+
+      <!-- Verification Queue -->
+      <div class="table-card glass-card">
+        <div class="table-toolbar">
+          <div class="btn-row" id="admin-filter-tabs" style="gap:6px;">
+            <button data-filter="all" class="filter-btn" onclick="setAdminFilter('all')">ทั้งหมด</button>
+            <button data-filter="pending" class="filter-btn" onclick="setAdminFilter('pending')">รอตรวจสอบ</button>
+            <button data-filter="approved" class="filter-btn" onclick="setAdminFilter('approved')">อนุมัติแล้ว</button>
+            <button data-filter="rejected" class="filter-btn" onclick="setAdminFilter('rejected')">ปฏิเสธ</button>
+          </div>
+          <input id="admin-search" class="input search-input" oninput="renderAdminQueue()" type="text" placeholder="ค้นหาชื่อ, ชื่อเล่น, รหัสนักศึกษา..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>นักศึกษา</th>
+                <th>รหัสนักศึกษา</th>
+                <th>ชั้นปี / สาขา</th>
+                <th>ติดต่อ</th>
+                <th>หลักฐาน</th>
+                <th>สถานะ</th>
+                <th style="text-align:right;">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-mobile-list" class="mobile-cards"></div>
+        <div id="admin-empty-state" class="empty-state hidden">ไม่พบรายชื่อในหมวดหมู่นี้</div>
+      </div>
+
+      <!-- Voting Results Summary -->
+      <div class="form-card glass-card stack-5">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <h3 style="margin:0; font-size:16px;">สรุปผลโหวตเกม (Voting Results)</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-soft);">ใช้ประกอบการตัดสินใจเลือกเกมที่จะเปิดแข่งขันใน Phase 2</p>
+          </div>
+          <span class="glass-subtle" style="padding:5px 12px; border-radius:999px; font-size:12px; color:var(--text-muted);">
+            รวม <strong id="adm-vote-total" class="tabular-nums" style="color:var(--text-main);">0</strong> โหวต
+          </span>
+        </div>
+
+        <div id="admin-vote-summary" class="grid-5"></div>
+
+        <div id="admin-other-suggestions" class="hidden" style="padding-top:14px; border-top:1px solid rgba(228,228,231,0.85);">
+          <div style="font-size:12px; font-weight:600; color:#3f3f46; margin-bottom:8px;">รายละเอียดเกมที่นักศึกษาเสนอเพิ่มเติม</div>
+          <div id="admin-other-list" class="chip-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Evidence Modal -->
+  <div id="evidence-modal" class="modal-backdrop hidden">
+    <div class="modal-box fade-in">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-student-name" style="margin:0; font-size:15px;"></h3>
+          <p id="modal-student-meta" style="margin:2px 0 0; font-size:12px; color:var(--text-soft);"></p>
+        </div>
+        <button class="icon-close" onclick="closeEvidenceModal()" aria-label="ปิด">&times;</button>
+      </div>
+      <div class="modal-body-img">
+        <img id="modal-evidence-img" src="" alt="หลักฐานนักศึกษา" />
+      </div>
+      <div id="modal-footer-actions" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Reject Modal -->
+  <div id="reject-modal" class="modal-backdrop hidden">
+    <div class="modal-box sm stack-4 fade-in">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <h3 style="margin:0; font-size:16px;">ปฏิเสธคำขอยืนยันตัวตน</h3>
+          <p id="reject-student-label" style="margin:2px 0 0; font-size:12px; color:var(--text-soft);"></p>
+        </div>
+        <button class="icon-close" onclick="closeRejectModal()" aria-label="ปิด">&times;</button>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px; color:var(--text-soft); margin-bottom:6px;">เลือกเหตุผลด่วน:</div>
+        <div class="chip-list">
+          <button type="button" class="chip-btn" onclick="pickRejectReason('รูปภาพไม่ชัดเจน กรุณาอัปโหลดใหม่')">รูปไม่ชัด</button>
+          <button type="button" class="chip-btn" onclick="pickRejectReason('ไม่พบข้อมูลคณะวิศวกรรมศาสตร์ในหลักฐาน')">ไม่ใช่คณะวิศวะ</button>
+          <button type="button" class="chip-btn" onclick="pickRejectReason('รหัสนักศึกษาหรือชื่อไม่ตรงกับบัตร')">ข้อมูลไม่ตรงกับบัตร</button>
+          <button type="button" class="chip-btn" onclick="pickRejectReason('ภาพแคปจากแอป UTCC ไม่แสดงชื่อคณะ')">แคปแอปไม่ครบ</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>เหตุผลที่ปฏิเสธ <span class="req">*</span></label>
+        <textarea id="reject-reason-input" class="textarea" rows="3" placeholder="ระบุเหตุผลเพื่อให้นักศึกษาทราบและแก้ไข..."></textarea>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-glass btn-sm" onclick="closeRejectModal()">ยกเลิก</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmReject()">ยืนยันการปฏิเสธ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    document.addEventListener('input', event => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.hasAttribute('data-student-id')) {
+        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 13);
+      }
+    });
+    const adminPreview = new URLSearchParams(location.search).get('view') === 'admin';
+    if (adminPreview) document.documentElement.classList.add('admin-preview');
+    // Change activeNewsPhase to display another phase.
+    const phaseNews = {
+      voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · 1 รหัสนักศึกษา / 1 สิทธิ์โหวต' },
+      teams: { title: 'เฟสที่ 2', note: 'หมายเหตุ: ติดตามประกาศรายชื่อเกมและกำหนดการสมัครทีม' },
+      competition: { title: 'เฟสที่ 3', note: 'หมายเหตุ: ติดตามตารางการแข่งขันและผลการแข่งขัน' }
+    };
+    const activeNewsPhase = 'voting';
+    function renderPhaseNews() {
+      const news = phaseNews[activeNewsPhase];
+      document.getElementById('news-title').textContent = news.title;
+      document.getElementById('news-note').textContent = news.note;
+      const phases = ['voting', 'teams', 'competition'];
+      const currentIndex = phases.indexOf(activeNewsPhase);
+      document.querySelectorAll('#tab-overview .phase-card').forEach((card, index) => {
+        const active = index === currentIndex;
+        card.classList.toggle('active-phase', active);
+        card.classList.toggle('glass-card', active);
+        card.classList.toggle('glass-subtle', !active);
+        const badge = card.querySelector('.phase-head .badge');
+        if (badge) {
+          badge.textContent = active ? 'กำลังเปิด' : index < currentIndex ? 'สิ้นสุดแล้ว' : index === 2 ? 'Coming Soon' : 'เร็วๆ นี้';
+          badge.classList.toggle('badge-solid', active);
+          badge.classList.toggle('badge-neutral', !active);
+        }
+      });
+    }
+    renderPhaseNews();
+
+    const STORAGE_REG_KEY = 'utcc_eng_esports_registrations_v1';
+    const STORAGE_VOTES_KEY = 'utcc_eng_esports_votes_v1';
+
+    const GAMES = [
+      { id: 'valorant', name: 'Valorant', genre: '5v5 Tactical FPS', tag: 'PC' },
+      { id: 'rov', name: 'RoV', genre: '5v5 MOBA', tag: 'Mobile' },
+      { id: 'apex', name: 'Dead by Daylight', genre: 'Asymmetrical Horror', tag: 'PC' },
+      { id: 'fconline', name: 'eFootball', genre: 'Sports / Football', tag: 'Mobile' },
+      { id: 'other', name: 'เสนอเกมอื่นเพิ่มเติม', genre: 'ระบุชื่อเกมที่อยากแข่ง', tag: 'Custom' }
+    ];
+
+    // Generate crisp offline PNG mock evidence using Canvas (no external URLs)
+    function makeMockCardPng({ type, name, id, major, faculty = 'คณะวิศวกรรมศาสตร์', year = 'ปี 2', blur = false }) {
+      const c = document.createElement('canvas');
+      c.width = 640;
+      c.height = 400;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#fafafa';
+      ctx.fillRect(0, 0, 640, 400);
+      ctx.strokeStyle = '#d4d4d8';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 636, 396);
+
+      if (blur) ctx.filter = 'blur(3.2px)';
+
+      ctx.fillStyle = type === 'card' ? '#800020' : '#1f2937';
+      ctx.fillRect(0, 0, 640, 86);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText('มหาวิทยาลัยหอการค้าไทย (UTCC)', 34, 42);
+      ctx.fillStyle = '#e4e4e7';
+      ctx.font = '500 12px "Segoe UI", sans-serif';
+      ctx.fillText(type === 'card' ? 'UTCC STUDENT ID CARD' : 'UTCC MOBILE APP · PROFILE', 34, 68);
+
+      // Avatar placeholder
+      ctx.fillStyle = '#e4e4e7';
+      ctx.fillRect(34, 120, 128, 160);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.beginPath();
+      ctx.arc(98, 174, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(98, 260, 42, Math.PI, 0);
+      ctx.fill();
+
+      // Fields
+      ctx.fillStyle = '#71717a';
+      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText('ชื่อ-นามสกุล', 190, 148);
+      ctx.fillStyle = '#18181b';
+      ctx.font = 'bold 22px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText(name, 190, 178);
+
+      ctx.fillStyle = '#71717a';
+      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText('รหัสนักศึกษา', 190, 214);
+      ctx.fillStyle = '#800020';
+      ctx.font = 'bold 22px "Segoe UI", sans-serif';
+      ctx.fillText(id, 190, 244);
+
+      ctx.fillStyle = '#71717a';
+      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText('คณะ / สาขาวิชา', 190, 282);
+      ctx.fillStyle = '#18181b';
+      ctx.font = '600 16px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText(`${faculty} (${year})`, 190, 308);
+      ctx.fillStyle = '#52525b';
+      ctx.font = '14px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
+      ctx.fillText(major, 190, 334);
+
+      ctx.fillStyle = '#f4f4f5';
+      ctx.fillRect(34, 318, 128, 30);
+      ctx.strokeStyle = '#e4e4e7';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(34, 318, 128, 30);
+      ctx.fillStyle = '#71717a';
+      ctx.font = '600 11px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('DEMO EVIDENCE', 98, 337);
+
+      ctx.filter = 'none';
+      return c.toDataURL('image/png');
+    }
+
+    function getDefaultRegistrations() {
+      return [
+        {
+          id: 'reg-1',
+          fullName: 'กิตติภพ วัฒนากูล',
+          nickname: 'บอส',
+          studentId: '6605100101',
+          year: 'ปี 3',
+          major: 'วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์',
+          contactType: 'Discord',
+          contactHandle: 'boss_kitti#4421',
+          evidenceUrl: makeMockCardPng({ type: 'card', name: 'กิตติภพ วัฒนากูล', id: '6605100101', major: 'วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์', year: 'ปี 3' }),
+          evidenceName: 'student-card-6605100101.png',
+          status: 'pending',
+          rejectReason: '',
+          createdAt: '2026-12-30T10:15:00Z'
+        },
+        {
+          id: 'reg-2',
+          fullName: 'ณัฐณิชา รัตนากร',
+          nickname: 'มุก',
+          studentId: '6705100214',
+          year: 'ปี 2',
+          major: 'วิศวกรรมอุตสาหการ',
+          contactType: 'Line',
+          contactHandle: 'mook_ie67',
+          evidenceUrl: makeMockCardPng({ type: 'app', name: 'ณัฐณิชา รัตนากร', id: '6705100214', major: 'วิศวกรรมอุตสาหการ', year: 'ปี 2' }),
+          evidenceName: 'utcc-app-6705100214.jpg',
+          status: 'pending',
+          rejectReason: '',
+          createdAt: '2026-12-30T11:40:00Z'
+        },
+        {
+          id: 'reg-3',
+          fullName: 'ปิยวัฒน์ ชัยมงคล',
+          nickname: 'เจ',
+          studentId: '6505100048',
+          year: 'ปี 4',
+          major: 'วิศวกรรมไฟฟ้า',
+          contactType: 'Discord',
+          contactHandle: 'jay_ee65',
+          evidenceUrl: makeMockCardPng({ type: 'card', name: 'ปิยวัฒน์ ชัยมงคล', id: '6505100048', major: 'วิศวกรรมไฟฟ้า', year: 'ปี 4' }),
+          evidenceName: 'id-6505100048.png',
+          status: 'approved',
+          rejectReason: '',
+          createdAt: '2026-12-29T09:20:00Z'
+        },
+        {
+          id: 'reg-4',
+          fullName: 'ศุภกร เกียรติเจริญ',
+          nickname: 'ต้น',
+          studentId: '6805100329',
+          year: 'ปี 1',
+          major: 'วิศวกรรมโลจิสติกส์',
+          contactType: 'IG',
+          contactHandle: '@ton.logi',
+          evidenceUrl: makeMockCardPng({ type: 'app', name: 'ศุภกร เกียรติเจริญ', id: '6805100329', major: 'วิศวกรรมโลจิสติกส์', year: 'ปี 1' }),
+          evidenceName: 'app-screenshot-ton.png',
+          status: 'approved',
+          rejectReason: '',
+          createdAt: '2026-12-29T15:05:00Z'
+        },
+        {
+          id: 'reg-5',
+          fullName: 'ธนพล ศรีสุข',
+          nickname: 'โฟล์ค',
+          studentId: '6701100881',
+          year: 'ปี 2',
+          major: 'การจัดการ (ไม่ใช่คณะวิศวะ)',
+          contactType: 'IG',
+          contactHandle: '@folk_srisuk',
+          evidenceUrl: makeMockCardPng({ type: 'card', name: 'ธนพล ศรีสุข', id: '6701100881', faculty: 'คณะบริหารธุรกิจ', major: 'การจัดการ', year: 'ปี 2', blur: true }),
+          evidenceName: 'photo_blur.jpg',
+          status: 'rejected',
+          rejectReason: 'ไม่พบข้อมูลคณะวิศวกรรมศาสตร์ในหลักฐาน',
+          createdAt: '2026-12-28T17:10:00Z'
+        }
+      ];
+    }
+
+    function getDefaultVotes() {
+      return [
+        { studentId: '6505100048', gameId: 'valorant', customName: '', createdAt: '2026-12-29T09:30:00Z' },
+        { studentId: '6805100329', gameId: 'valorant', customName: '', createdAt: '2026-12-29T15:10:00Z' },
+        { studentId: '6605100101', gameId: 'valorant', customName: '', createdAt: '2026-12-30T10:20:00Z' },
+        { studentId: '6605100112', gameId: 'valorant', customName: '', createdAt: '2026-12-30T10:25:00Z' },
+        { studentId: '6705100214', gameId: 'rov', customName: '', createdAt: '2026-12-30T11:45:00Z' },
+        { studentId: '6705100255', gameId: 'rov', customName: '', createdAt: '2026-12-30T11:50:00Z' },
+        { studentId: '6805100302', gameId: 'rov', customName: '', createdAt: '2026-12-30T12:00:00Z' },
+        { studentId: '6505100099', gameId: 'apex', customName: '', createdAt: '2026-12-30T12:15:00Z' },
+        { studentId: '6605100188', gameId: 'apex', customName: '', createdAt: '2026-12-30T12:20:00Z' },
+        { studentId: '6705100290', gameId: 'fconline', customName: '', createdAt: '2026-12-30T12:30:00Z' },
+        { studentId: '6605100145', gameId: 'other', customName: 'TFT (Teamfight Tactics)', createdAt: '2026-12-30T12:35:00Z' }
+      ];
+    }
+
+    let registrations = loadData(STORAGE_REG_KEY, getDefaultRegistrations);
+    let votes = loadData(STORAGE_VOTES_KEY, getDefaultVotes);
+    let adminFilter = 'all';
+    let uploadedEvidenceData = '';
+    let uploadedEvidenceName = '';
+    let activeRejectId = null;
+    let selectedVoteGame = 'valorant';
+
+    function loadData(key, fallbackFn) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          const seed = fallbackFn();
+          localStorage.setItem(key, JSON.stringify(seed));
+          return seed;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return fallbackFn();
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_REG_KEY, JSON.stringify(registrations));
+      localStorage.setItem(STORAGE_VOTES_KEY, JSON.stringify(votes));
+    }
+
+    function switchTab(tab) {
+      if (tab === 'admin' && !adminPreview) return;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function handleEvidenceChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!['image/jpeg', 'image/png'].includes(file.type)) {
+        showToast('รองรับเฉพาะไฟล์ JPG หรือ PNG เท่านั้น');
+        event.target.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('ขนาดไฟล์ต้องไม่เกิน 5 MB');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 960;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          uploadedEvidenceData = canvas.toDataURL('image/jpeg', 0.8);
+          uploadedEvidenceName = file.name;
+          document.getElementById('upload-preview-img').src = uploadedEvidenceData;
+          document.getElementById('upload-file-name').textContent = file.name;
+          document.getElementById('upload-placeholder').classList.add('hidden');
+          document.getElementById('upload-preview-wrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearEvidence(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      uploadedEvidenceData = '';
+      uploadedEvidenceName = '';
+      document.getElementById('evidence-input').value = '';
+      document.getElementById('upload-placeholder').classList.remove('hidden');
+      document.getElementById('upload-preview-wrap').classList.add('hidden');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const studentId = String(fd.get('studentId')).trim();
+
+      if (!uploadedEvidenceData) {
+        showToast('กรุณาอัปโหลดรูปภาพบัตรนักศึกษาหรือหน้าแอป UTCC');
+        return;
+      }
+
+      const duplicate = registrations.find(r => r.studentId === studentId && r.status !== 'rejected');
+      if (duplicate) {
+        showToast(`รหัส ${studentId} ลงทะเบียนไว้แล้ว (${statusLabel(duplicate.status)})`);
+        return;
+      }
+
+      const record = {
+        id: 'reg-' + Date.now(),
+        fullName: String(fd.get('fullName')).trim(),
+        nickname: String(fd.get('nickname')).trim(),
+        studentId,
+        year: String(fd.get('year')),
+        major: String(fd.get('major')),
+        contactType: String(fd.get('contactType')),
+        contactHandle: String(fd.get('contactHandle')).trim(),
+        evidenceUrl: uploadedEvidenceData,
+        evidenceName: uploadedEvidenceName || 'evidence.jpg',
+        status: 'pending',
+        rejectReason: '',
+        createdAt: new Date().toISOString()
+      };
+
+      registrations.unshift(record);
+      saveData();
+      renderAll();
+
+      const voteInput = document.getElementById('vote-student-id');
+      if (voteInput && !voteInput.value) voteInput.value = studentId;
+
+      form.classList.add('hidden');
+      document.getElementById('register-success-desc').textContent =
+        `${record.fullName} (${record.nickname}) · รหัส ${record.studentId} · ${record.year} ${record.major}`;
+      document.getElementById('register-success-card').classList.remove('hidden');
+      showToast('ส่งข้อมูลลงทะเบียนสำเร็จ · รอแอดมินตรวจสอบ');
+    }
+
+    function resetRegisterForm() {
+      const form = document.getElementById('register-form');
+      form.reset();
+      clearEvidence();
+      form.classList.remove('hidden');
+      document.getElementById('register-success-card').classList.add('hidden');
+    }
+
+    function handleCheckStatus(e) {
+      e.preventDefault();
+      const id = document.getElementById('status-search-id').value.trim();
+      const box = document.getElementById('status-result-box');
+      if (!id) { box.classList.add('hidden'); return; }
+
+      const rec = registrations.find(r => r.studentId === id);
+      box.classList.remove('hidden');
+      if (!rec) {
+        box.innerHTML = `<div style="font-size:12.5px; color:var(--text-soft);">ไม่พบข้อมูลรหัสนักศึกษา <strong style="color:var(--text-main);">${escapeHtml(id)}</strong> ในระบบ</div>`;
+        return;
+      }
+
+      const reasonHtml = rec.status === 'rejected' && rec.rejectReason
+        ? `<div class="reason-box">เหตุผล: ${escapeHtml(rec.rejectReason)}</div>`
+        : '';
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <div style="font-size:14px; font-weight:600;">${escapeHtml(rec.fullName)} (${escapeHtml(rec.nickname)})</div>
+            <div style="font-size:12px; color:var(--text-soft);">${escapeHtml(rec.studentId)} · ${escapeHtml(rec.year)} · ${escapeHtml(rec.major)}</div>
+          </div>
+          ${statusBadgeHtml(rec.status)}
+        </div>
+        ${reasonHtml}
+      `;
+    }
+
+    function renderVoteOptions() {
+      document.getElementById('vote-options-grid').innerHTML = GAMES.map(g => {
+        const active = selectedVoteGame === g.id;
+        return `
+          <button type="button" onclick="selectVoteGame('${g.id}')" class="game-option ${active ? 'selected' : ''} ${g.id === 'other' ? 'span-2' : ''}">
+            <div>
+              <div class="game-title">${g.name}<span class="game-tag">${g.tag}</span></div>
+
+            </div>
+            <span class="radio-dot"></span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('other-game-wrap').classList.toggle('hidden', selectedVoteGame !== 'other');
+    }
+
+    function selectVoteGame(id) {
+      selectedVoteGame = id;
+      renderVoteOptions();
+    }
+
+    function handleVoteSubmit(e) {
+      e.preventDefault();
+      const studentId = document.getElementById('vote-student-id').value.trim();
+      if (!studentId) return;
+      if (votes.some(v => v.studentId === studentId)) {
+        showToast(`รหัสนักศึกษา ${studentId} ได้ใช้สิทธิ์โหวตไปแล้ว`);
+        return;
+      }
+      let customName = '';
+      if (selectedVoteGame === 'other') {
+        customName = document.getElementById('other-game-input').value.trim();
+        if (!customName) {
+          showToast('กรุณาระบุชื่อเกมที่ต้องการเสนอ');
+          return;
+        }
+      }
+      votes.push({ studentId, gameId: selectedVoteGame, customName, createdAt: new Date().toISOString() });
+      saveData();
+      document.getElementById('other-game-input').value = '';
+      renderAll();
+      showToast('บันทึกผลโหวตเรียบร้อย ขอบคุณที่ร่วมโหวต!');
+    }
+
+    function getVoteStats() {
+      const total = votes.length;
+      const counts = {};
+      GAMES.forEach(g => { counts[g.id] = 0; });
+      const suggestions = [];
+      votes.forEach(v => {
+        if (counts[v.gameId] !== undefined) counts[v.gameId]++;
+        if (v.gameId === 'other' && v.customName) suggestions.push({ name: v.customName, studentId: v.studentId });
+      });
+      const ranked = GAMES.map(g => ({
+        ...g,
+        count: counts[g.id],
+        pct: total ? Math.round((counts[g.id] / total) * 100) : 0
+      }));
+      const top = [...ranked].filter(g => g.id !== 'other').sort((a, b) => b.count - a.count)[0];
+      return { total, ranked, top, suggestions };
+    }
+
+    function renderPodium(ranked) {
+      const games = ranked.filter(g => g.id !== 'other' && g.count > 0)
+        .sort((a, b) => b.count - a.count);
+      const stage = document.getElementById('game-podium');
+      stage.replaceChildren();
+      [2, 1, 3].forEach(rank => {
+        const game = games[rank - 1];
+        const place = document.createElement('div');
+        place.className = 'podium-place';
+        place.setAttribute('aria-label', 'อันดับ ' + rank);
+        const card = document.createElement('div');
+        card.className = 'podium-game';
+        const name = document.createElement('strong');
+        name.textContent = game ? game.name : 'รอผลโหวต';
+        card.appendChild(name);
+        if (game) {
+          const platform = document.createElement('span');
+          platform.className = 'podium-platform';
+          platform.textContent = game.tag;
+          card.appendChild(platform);
+        }
+        place.appendChild(card);
+        stage.appendChild(place);
+      });
+    }
+    function renderVoteBars() {
+      const { total, ranked, suggestions } = getVoteStats();
+      renderPodium(ranked);
+      document.getElementById('vote-header-total').textContent = total;
+      document.getElementById('adm-vote-total').textContent = total;
+
+      const sorted = [...ranked].sort((a, b) => b.count - a.count);
+      const maxCount = Math.max(...sorted.map(g => g.count), 1);
+
+      document.getElementById('vote-live-bars').innerHTML = sorted.map((g, idx) => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span style="font-weight:600; color:${idx === 0 && g.count > 0 ? 'var(--burgundy)' : 'var(--text-main)'};">${g.name}</span>
+            <span class="tabular-nums" style="color:var(--text-soft);"><strong style="color:var(--text-main);">${g.count}</strong> เสียง (${g.pct}%)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${idx === 0 && g.count > 0 ? 'leader' : ''}" style="width:${total ? Math.max((g.count / maxCount) * 100, g.count ? 5 : 0) : 0}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const sugBox = document.getElementById('vote-suggestions-box');
+      if (suggestions.length) {
+        sugBox.classList.remove('hidden');
+        document.getElementById('vote-suggestions-list').innerHTML = suggestions.map(s => `<span class="chip">${escapeHtml(s.name)}</span>`).join('');
+      } else {
+        sugBox.classList.add('hidden');
+      }
+
+      document.getElementById('admin-vote-summary').innerHTML = sorted.map((g, idx) => `
+        <div class="vote-mini ${idx === 0 && g.count > 0 ? 'leader' : ''}">
+          <div style="font-size:11.5px; color:var(--text-soft);">${g.name}</div>
+          <div class="tabular-nums" style="font-size:24px; font-weight:700; margin-top:4px; color:${idx === 0 && g.count > 0 ? 'var(--burgundy)' : 'var(--text-main)'};">${g.count}</div>
+          <div class="tabular-nums" style="font-size:11px; color:var(--text-soft);">${g.pct}% ของทั้งหมด</div>
+        </div>
+      `).join('');
+
+      const admOther = document.getElementById('admin-other-suggestions');
+      if (suggestions.length) {
+        admOther.classList.remove('hidden');
+        document.getElementById('admin-other-list').innerHTML = suggestions.map(s =>
+          `<span class="chip">${escapeHtml(s.name)} <span style="color:var(--text-soft);">(${escapeHtml(s.studentId)})</span></span>`
+        ).join('');
+      } else {
+        admOther.classList.add('hidden');
+      }
+    }
+
+    function setAdminFilter(filter) {
+      adminFilter = filter;
+      renderAdminQueue();
+    }
+
+    function statusLabel(status) {
+      if (status === 'approved') return 'อนุมัติแล้ว';
+      if (status === 'rejected') return 'ปฏิเสธ';
+      return 'รอตรวจสอบ';
+    }
+
+    function statusBadgeHtml(status) {
+      if (status === 'approved') return '<span class="badge badge-approved">อนุมัติแล้ว</span>';
+      if (status === 'rejected') return '<span class="badge badge-rejected">ปฏิเสธ</span>';
+      return '<span class="badge badge-pending">รอตรวจสอบ</span>';
+    }
+
+    function renderAdminQueue() {
+      const counts = {
+        all: registrations.length,
+        pending: registrations.filter(r => r.status === 'pending').length,
+        approved: registrations.filter(r => r.status === 'approved').length,
+        rejected: registrations.filter(r => r.status === 'rejected').length
+      };
+      const labelMap = { all: 'ทั้งหมด', pending: 'รอตรวจสอบ', approved: 'อนุมัติแล้ว', rejected: 'ปฏิเสธ' };
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const f = btn.dataset.filter;
+        btn.textContent = `${labelMap[f]} (${counts[f]})`;
+        btn.classList.toggle('active', f === adminFilter);
+      });
+
+      const q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
+      const filtered = registrations.filter(r => {
+        const matchStatus = adminFilter === 'all' || r.status === adminFilter;
+        const matchQuery = !q || r.fullName.toLowerCase().includes(q) || r.nickname.toLowerCase().includes(q) || r.studentId.toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      const mobileList = document.getElementById('admin-mobile-list');
+      const emptyState = document.getElementById('admin-empty-state');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td>
+            <div style="font-weight:600;">${escapeHtml(r.fullName)}</div>
+            <div style="font-size:11.5px; color:var(--text-soft);">ชื่อเล่น: ${escapeHtml(r.nickname)}</div>
+          </td>
+          <td class="tabular-nums">${escapeHtml(r.studentId)}</td>
+          <td>
+            <div style="font-size:12px; font-weight:600;">${escapeHtml(r.year)}</div>
+            <div style="font-size:11px; color:var(--text-soft); max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(r.major)}">${escapeHtml(r.major)}</div>
+          </td>
+          <td style="font-size:12px; color:var(--text-muted);">${escapeHtml(r.contactType)}: ${escapeHtml(r.contactHandle)}</td>
+          <td>
+            <button class="btn btn-glass btn-xs" onclick="openEvidenceModal('${r.id}')">ดูหลักฐาน</button>
+          </td>
+          <td>
+            ${statusBadgeHtml(r.status)}
+            ${r.status === 'rejected' && r.rejectReason ? `<div style="font-size:10.5px; color:var(--burgundy); margin-top:4px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(r.rejectReason)}">${escapeHtml(r.rejectReason)}</div>` : ''}
+          </td>
+          <td style="text-align:right; white-space:nowrap;">
+            ${r.status !== 'approved' ? `<button class="btn btn-approve btn-xs" onclick="approveStudent('${r.id}')">อนุมัติ</button>` : ''}
+            ${r.status !== 'rejected' ? `<button class="btn btn-reject-soft btn-xs" style="margin-left:4px;" onclick="openRejectModal('${r.id}')">ปฏิเสธ</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      mobileList.innerHTML = filtered.map(r => `
+        <div class="mobile-card-item stack-2">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;">${escapeHtml(r.fullName)} (${escapeHtml(r.nickname)})</div>
+              <div class="tabular-nums" style="font-size:12px; color:var(--text-soft);">${escapeHtml(r.studentId)} · ${escapeHtml(r.year)}</div>
+              <div style="font-size:11.5px; color:var(--text-soft);">${escapeHtml(r.major)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(r.contactType)}: ${escapeHtml(r.contactHandle)}</div>
+            </div>
+            ${statusBadgeHtml(r.status)}
+          </div>
+          ${r.status === 'rejected' && r.rejectReason ? `<div class="reason-box">เหตุผล: ${escapeHtml(r.rejectReason)}</div>` : ''}
+          <div class="btn-row" style="padding-top:4px;">
+            <button class="btn btn-glass btn-xs" onclick="openEvidenceModal('${r.id}')">ดูหลักฐาน</button>
+            ${r.status !== 'approved' ? `<button class="btn btn-approve btn-xs" onclick="approveStudent('${r.id}')">อนุมัติ</button>` : ''}
+            ${r.status !== 'rejected' ? `<button class="btn btn-reject-soft btn-xs" onclick="openRejectModal('${r.id}')">ปฏิเสธ</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveStudent(id) {
+      const rec = registrations.find(r => r.id === id);
+      if (!rec) return;
+      rec.status = 'approved';
+      rec.rejectReason = '';
+      saveData();
+      closeEvidenceModal();
+      renderAll();
+      showToast(`อนุมัติ ${rec.fullName} เรียบร้อยแล้ว`);
+    }
+
+    function openRejectModal(id) {
+      const rec = registrations.find(r => r.id === id);
+      if (!rec) return;
+      activeRejectId = id;
+      document.getElementById('reject-student-label').textContent = `${rec.fullName} (${rec.studentId})`;
+      document.getElementById('reject-reason-input').value = rec.rejectReason || '';
+      document.getElementById('reject-modal').classList.remove('hidden');
+    }
+
+    function closeRejectModal() {
+      activeRejectId = null;
+      document.getElementById('reject-modal').classList.add('hidden');
+    }
+
+    function pickRejectReason(text) {
+      document.getElementById('reject-reason-input').value = text;
+    }
+
+    function confirmReject() {
+      const reason = document.getElementById('reject-reason-input').value.trim();
+      if (!reason) { showToast('กรุณาระบุเหตุผลในการปฏิเสธ'); return; }
+      const rec = registrations.find(r => r.id === activeRejectId);
+      if (!rec) return;
+      rec.status = 'rejected';
+      rec.rejectReason = reason;
+      saveData();
+      closeRejectModal();
+      closeEvidenceModal();
+      renderAll();
+      showToast(`ปฏิเสธคำขอของ ${rec.fullName} แล้ว`);
+    }
+
+    function openEvidenceModal(id) {
+      const rec = registrations.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById('modal-student-name').textContent = `${rec.fullName} (${rec.nickname})`;
+      document.getElementById('modal-student-meta').textContent = `${rec.studentId} · ${rec.year} · ${rec.major}`;
+      document.getElementById('modal-evidence-img').src = rec.evidenceUrl;
+      document.getElementById('modal-footer-actions').innerHTML = `
+        <div>${statusBadgeHtml(rec.status)}</div>
+        <div class="btn-row">
+          ${rec.status !== 'approved' ? `<button class="btn btn-approve btn-sm" onclick="approveStudent('${rec.id}')">อนุมัติ (Approve)</button>` : ''}
+          ${rec.status !== 'rejected' ? `<button class="btn btn-primary btn-sm" onclick="openRejectModal('${rec.id}')">ปฏิเสธ (Reject)</button>` : ''}
+        </div>
+      `;
+      document.getElementById('evidence-modal').classList.remove('hidden');
+    }
+
+    function closeEvidenceModal() {
+      document.getElementById('evidence-modal').classList.add('hidden');
+    }
+
+    function resetDemoData() {
+      if (!confirm('รีเซ็ตข้อมูลทั้งหมดกลับเป็นข้อมูลตัวอย่างเริ่มต้นหรือไม่?')) return;
+      registrations = getDefaultRegistrations();
+      votes = getDefaultVotes();
+      saveData();
+      renderAll();
+      showToast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว');
+    }
+
+    function renderAll() {
+      const pending = registrations.filter(r => r.status === 'pending').length;
+      const approved = registrations.filter(r => r.status === 'approved').length;
+      const rejected = registrations.filter(r => r.status === 'rejected').length;
+      const { total, top } = getVoteStats();
+
+      document.getElementById('stat-total-reg').textContent = registrations.length;
+      document.getElementById('stat-approved').textContent = approved;
+      document.getElementById('stat-pending-hint').textContent = `รอตรวจสอบ ${pending} คน`;
+      document.getElementById('stat-total-votes').textContent = total;
+      document.getElementById('stat-top-game').textContent = top && top.count ? top.name : '-';
+      document.getElementById('stat-top-game-pct').textContent = top && top.count ? `${top.pct}% ของคะแนนโหวต` : 'ยังไม่มีคะแนนโหวต';
+
+      document.getElementById('adm-kpi-pending').textContent = pending;
+      document.getElementById('adm-kpi-approved').textContent = approved;
+      document.getElementById('adm-kpi-rejected').textContent = rejected;
+      document.getElementById('adm-kpi-votes').textContent = total;
+
+      ['nav-pending-badge', 'nav-pending-badge-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = pending;
+        el.classList.toggle('hidden', pending === 0);
+      });
+
+      renderVoteOptions();
+      renderVoteBars();
+      renderAdminQueue();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    document.getElementById('evidence-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'evidence-modal') closeEvidenceModal();
+    });
+    document.getElementById('reject-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'reject-modal') closeRejectModal();
+    });
+
+    switchTab('overview');
+  </script>
+</body>
+</html>
