@@ -1009,7 +1009,7 @@
         <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
         <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
         <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
-        <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')">แจ้งเตือน<span class="notify-dot hidden" aria-label="มีรายการใหม่" style="vertical-align:middle;display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ef4444;"></span></button>
+        <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>
         <div class="nav-divider"></div>
         <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1027,7 +1027,7 @@
       <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
       <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
       <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
-      <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')">แจ้งเตือน<span class="notify-dot hidden" aria-label="มีรายการใหม่" style="vertical-align:middle;display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ef4444;"></span></button>
+      <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>
       <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
         แอดมิน
         <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
@@ -1631,7 +1631,7 @@
         try { localStorage.setItem('utcc_status_seen_' + latestNotice.studentId, latestNotice.value); } catch {}
       }
       const unread = Boolean(latestNotice && !noticeSeen(latestNotice));
-      document.querySelectorAll('.notify-dot').forEach(el => { el.style.display = unread ? 'inline-block' : 'none'; });
+      document.querySelectorAll('.notify-dot').forEach(el => { el.style.display = unread ? 'block' : 'none'; });
     }
     setInterval(() => { if (!document.hidden) showApprovedBadge(); }, 30000);
     async function showApprovedBadge() {
