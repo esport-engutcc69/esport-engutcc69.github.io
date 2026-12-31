@@ -1009,7 +1009,6 @@
         <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
         <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
         <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
-        <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>
         <div class="nav-divider"></div>
         <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1027,12 +1026,12 @@
       <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
       <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
       <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
-      <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>
       <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
         แอดมิน
         <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
       </button>
       <button id="mobile-auth-trigger" class="nav-tab mobile-auth-btn" onclick="handleMobileAuthClick()" style="margin-left:auto;">เข้าสู่ระบบ</button>
+      <button data-nav="notify" class="nav-tab notify-nav mobile-auth-btn hidden" onclick="switchTab('notify')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>
     </div>
   </header>
 
@@ -1576,12 +1575,14 @@
       if (!currentSession) {
         if (wrap) wrap.innerHTML = '<button class="auth-btn primary" onclick="openLoginModal(\'student\')">เข้าสู่ระบบ</button>';
         if (mobileBtn) mobileBtn.textContent = 'เข้าสู่ระบบ';
+        renderBell();
         return;
       }
       const label = currentSession.role === 'admin' ? 'Admin' : escapeHtml(currentSession.displayName || currentSession.id);
       const chipClass = currentSession.role === 'admin' ? 'auth-user-chip is-admin' : 'auth-user-chip';
       if (wrap) {
-        wrap.innerHTML = '<span class="' + chipClass + '">' + label + '</span>'
+        wrap.innerHTML = '<button data-nav="notify" class="auth-btn notify-nav hidden" onclick="switchTab(\'notify\')" aria-label="การแจ้งเตือน" title="การแจ้งเตือน"><span style="position:relative;display:inline-block;font-size:18px;line-height:1;">🔔<span class="notify-dot" aria-label="มีรายการใหม่" style="display:none;position:absolute;top:-4px;right:-5px;width:10px;height:10px;border-radius:50%;background:#ef4444;"></span></span></button>'
+          + '<span class="' + chipClass + '">' + label + '</span>'
           + '<button class="auth-btn" onclick="logoutUser()">ออกจากระบบ</button>';
       }
       if (mobileBtn) mobileBtn.textContent = 'ออก (' + (currentSession.role === 'admin' ? 'Admin' : 'นศ.') + ')';
@@ -1597,9 +1598,11 @@
     function noticeSeen(n) {
       try { return localStorage.getItem('utcc_status_seen_' + n.studentId) === n.value; } catch { return false; }
     }
-    function notifyStatus(studentId, info) {
-      const has = info.status === 'approved' || info.status === 'rejected';
-      latestNotice = has ? { studentId, status: info.status, reason: info.reject_reason || '', value: info.status + '|' + (info.reject_reason || '') } : null;
+    function notifyStatus(studentId, info, history) {
+      let items = history;
+      if (!items.length && (info.status === 'approved' || info.status === 'rejected')) items = [info];
+      const top = items[0];
+      latestNotice = top ? { studentId, items, value: [top.status, top.reject_reason || '', top.created_at || ''].join('|') } : null;
       renderBell();
     }
     function renderBell() {
@@ -1622,9 +1625,14 @@
         if (!n) {
           add('ยังไม่มีการแจ้งเตือน', 'color:#71717a;');
         } else {
-          const ok = n.status === 'approved';
-          add(ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:700;color:' + (ok ? '#15803d' : '#b91c1c'));
-          add(ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (n.reason || 'ไม่ได้ระบุ'), 'margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;');
+          n.items.forEach((item, i) => {
+            const ok = item.status === 'approved';
+            add(ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:700;color:' + (ok ? '#15803d' : '#b91c1c') + (i ? ';margin-top:14px;padding-top:14px;border-top:1px solid #e4e4e7;' : ';'));
+            add(ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (item.reject_reason || 'ไม่ได้ระบุ'), 'margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;');
+            if (item.created_at) {
+              add(new Date(item.created_at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }), 'margin-top:4px;font-size:12px;color:#71717a;');
+            }
+          });
         }
       }
       if (open && latestNotice) {
@@ -1641,7 +1649,14 @@
         const rows = await window.UTCC_API.getRegistrationStatus(session.id);
         const info = Array.isArray(rows) ? rows[0] : null;
         if (!info || currentSession !== session) return;
-        notifyStatus(session.id, info);
+        let history = [];
+        try {
+          history = await window.UTCC_API.getStatusHistory(session.id);
+        } catch (err) {
+          console.warn('โหลดประวัติแจ้งเตือนไม่สำเร็จ', err);
+        }
+        if (currentSession !== session) return;
+        notifyStatus(session.id, info, Array.isArray(history) ? history : []);
         if (info.status !== 'approved') {
           renderCheckRemove();
           return;
