@@ -1308,7 +1308,7 @@
             <label>เลือกเกมที่ต้องการ <span class="req">*</span></label>
             <div id="vote-options-grid" class="grid-2" style="gap:12px;"></div>
             <div id="other-game-wrap" class="hidden" style="margin-top:10px;">
-              <input id="other-game-input" class="input" type="text" placeholder="ระบุชื่อเกมที่ต้องการเสนอ เช่น Counter-Strike 2, TFT, Dota 2" style="border-color: var(--burgundy-border);" />
+              <input id="other-game-input" maxlength="40" class="input" type="text" placeholder="ระบุชื่อเกมที่ต้องการเสนอ เช่น Counter-Strike 2, TFT, Dota 2" style="border-color: var(--burgundy-border);" />
             </div>
           </div>
 
@@ -2036,13 +2036,18 @@
       `;
     }
 
+    // เกมพื้นฐาน + เกมที่มีคนเสนอ + ช่องเสนอเกมอื่น (ท้ายสุด)
+    function getVoteOptions() {
+      const suggested = getVoteStats().ranked.filter(g => String(g.id).startsWith('suggested-'));
+      return [...GAMES.filter(g => g.id !== 'other'), ...suggested, ...GAMES.filter(g => g.id === 'other')];
+    }
     function renderVoteOptions() {
-      document.getElementById('vote-options-grid').innerHTML = GAMES.map(g => {
+      document.getElementById('vote-options-grid').innerHTML = getVoteOptions().map(g => {
         const active = selectedVoteGame === g.id;
         return `
-          <button type="button" onclick="selectVoteGame('${g.id}')" class="game-option ${active ? 'selected' : ''} ${g.id === 'other' ? 'span-2' : ''}">
+          <button type="button" data-game-id="${escapeHtml(g.id)}" onclick="selectVoteGame(this.dataset.gameId)" class="game-option ${active ? 'selected' : ''} ${g.id === 'other' ? 'span-2' : ''}">
             <div>
-              <div class="game-title">${g.name}<span class="game-tag">${g.tag}</span></div>
+              <div class="game-title">${escapeHtml(g.name)}<span class="game-tag">${g.tag}</span></div>
 
             </div>
             <span class="radio-dot"></span>
@@ -2073,9 +2078,19 @@
           return;
         }
       }
+      let gameId = selectedVoteGame;
+      if (selectedVoteGame.startsWith('suggested-')) {
+        const picked = getVoteOptions().find(g => g.id === selectedVoteGame);
+        if (!picked) {
+          showToast('กรุณาเลือกเกมใหม่อีกครั้ง');
+          return;
+        }
+        gameId = 'other';
+        customName = picked.name;
+      }
       if (useLiveBackend()) {
         try {
-          await window.UTCC_API.submitVote({ studentId, gameId: selectedVoteGame, customGameName: customName });
+          await window.UTCC_API.submitVote({ studentId, gameId, customGameName: customName });
         } catch (err) {
           const msg = String(err && err.message ? err.message : err);
           if (/duplicate|23505|unique/i.test(msg)) {
@@ -2088,6 +2103,7 @@
       }
       await syncVoteSummary();
       document.getElementById('other-game-input').value = '';
+      if (selectedVoteGame === 'other') selectedVoteGame = 'valorant';
       renderAll();
       showToast('บันทึกผลโหวตเรียบร้อย ขอบคุณที่ร่วมโหวต!');
     }
