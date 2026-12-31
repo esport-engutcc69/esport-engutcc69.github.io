@@ -1009,6 +1009,7 @@
         <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
         <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
         <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+        <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')">แจ้งเตือน<span class="notify-dot hidden" aria-label="มีรายการใหม่" style="vertical-align:middle;display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ef4444;"></span></button>
         <div class="nav-divider"></div>
         <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1026,6 +1027,7 @@
       <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
       <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
       <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+      <button data-nav="notify" class="nav-tab notify-nav hidden" onclick="switchTab('notify')">แจ้งเตือน<span class="notify-dot hidden" aria-label="มีรายการใหม่" style="vertical-align:middle;display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ef4444;"></span></button>
       <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
         แอดมิน
         <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
@@ -1331,6 +1333,14 @@
     </section>
 
     <!-- ==================== TAB 4: ADMIN ==================== -->
+    <section id="tab-notify" class="tab-panel max-w-form stack-5 fade-in hidden">
+      <div class="section-head">
+        <h2>แจ้งเตือน</h2>
+        <p>ผลการตรวจสอบการลงทะเบียนของคุณ</p>
+      </div>
+      <div id="notify-list" style="padding:20px;border-radius:16px;background:#fff;color:#18181b;"></div>
+    </section>
+
     <section id="tab-admin" class="tab-panel stack-6 fade-in hidden">
       <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
         <div class="section-head">
@@ -1593,68 +1603,36 @@
       renderBell();
     }
     function renderBell() {
-      document.querySelectorAll('.notify-bell').forEach(el => el.remove());
-      if (!currentSession || currentSession.role !== 'student') {
-        latestNotice = null;
-        document.getElementById('notify-panel')?.remove();
-        return;
-      }
-      if (latestNotice && latestNotice.studentId !== currentSession.id) latestNotice = null;
-      const unread = latestNotice && !noticeSeen(latestNotice);
-      const make = () => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'auth-btn notify-bell';
-        btn.setAttribute('aria-label', unread ? 'การแจ้งเตือน (มีรายการใหม่)' : 'การแจ้งเตือน');
-        btn.style.position = 'relative';
-        btn.textContent = '🔔';
-        if (unread) {
-          const dot = document.createElement('span');
-          dot.style.cssText = 'position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ef4444;';
-          btn.appendChild(dot);
+      const student = Boolean(currentSession && currentSession.role === 'student');
+      if (!student || (latestNotice && latestNotice.studentId !== currentSession.id)) latestNotice = null;
+      const page = document.getElementById('tab-notify');
+      const open = page && !page.classList.contains('hidden');
+      if (!student && open) { switchTab('overview'); return; }
+      document.querySelectorAll('.notify-nav').forEach(el => el.classList.toggle('hidden', !student));
+      const list = document.getElementById('notify-list');
+      if (list) {
+        list.textContent = '';
+        const add = (text, css) => {
+          const el = document.createElement('div');
+          el.textContent = text;
+          el.style.cssText = css;
+          list.appendChild(el);
+        };
+        const n = latestNotice;
+        if (!n) {
+          add('ยังไม่มีการแจ้งเตือน', 'color:#71717a;');
+        } else {
+          const ok = n.status === 'approved';
+          add(ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:700;color:' + (ok ? '#15803d' : '#b91c1c'));
+          add(ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (n.reason || 'ไม่ได้ระบุ'), 'margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;');
         }
-        btn.onclick = toggleNotifyPanel;
-        return btn;
-      };
-      document.getElementById('auth-header-controls')?.prepend(make());
-      const mobileBtn = document.getElementById('mobile-auth-trigger');
-      if (mobileBtn) {
-        const bell = make();
-        bell.classList.add('mobile-auth-btn');
-        mobileBtn.after(bell);
       }
+      if (open && latestNotice) {
+        try { localStorage.setItem('utcc_status_seen_' + latestNotice.studentId, latestNotice.value); } catch {}
+      }
+      const unread = Boolean(latestNotice && !noticeSeen(latestNotice));
+      document.querySelectorAll('.notify-dot').forEach(el => { el.style.display = unread ? 'inline-block' : 'none'; });
     }
-    function toggleNotifyPanel(e) {
-      e.stopPropagation();
-      const open = document.getElementById('notify-panel');
-      if (open) { open.remove(); return; }
-      const n = latestNotice;
-      const panel = document.createElement('div');
-      panel.id = 'notify-panel';
-      const top = Math.round(e.currentTarget.getBoundingClientRect().bottom + 10);
-      panel.style.cssText = 'position:fixed;right:16px;top:' + top + 'px;z-index:9999;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;color:#18181b;box-shadow:0 10px 30px rgba(0,0,0,.4);';
-      panel.onclick = ev => ev.stopPropagation();
-      const add = (text, css) => {
-        const el = document.createElement('div');
-        el.textContent = text;
-        el.style.cssText = css;
-        panel.appendChild(el);
-      };
-      add('การแจ้งเตือน', 'font-weight:700;margin-bottom:10px;');
-      if (!n) {
-        add('ยังไม่มีการแจ้งเตือน', 'font-size:14px;color:#71717a;');
-      } else {
-        const ok = n.status === 'approved';
-        add(ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:600;color:' + (ok ? '#15803d' : '#b91c1c'));
-        add(ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (n.reason || 'ไม่ได้ระบุ'), 'font-size:14px;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;');
-      }
-      document.body.appendChild(panel);
-      if (n) {
-        try { localStorage.setItem('utcc_status_seen_' + n.studentId, n.value); } catch {}
-        renderBell();
-      }
-    }
-    document.addEventListener('click', () => document.getElementById('notify-panel')?.remove());
     setInterval(() => { if (!document.hidden) showApprovedBadge(); }, 30000);
     async function showApprovedBadge() {
       const session = currentSession;
@@ -1793,7 +1771,6 @@
         await window.UTCC_API.signOut();
       }
       saveSession(null);
-      document.getElementById('notify-panel')?.remove();
       applyAuthState();
       showToast('ออกจากระบบเรียบร้อยแล้ว');
     }
@@ -1879,6 +1856,7 @@
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderAll();
+      if (tab === 'notify') renderBell();
     }
 
     function handleEvidenceChange(event) {
