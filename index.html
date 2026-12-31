@@ -1466,6 +1466,8 @@
   <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
+  <script src="supabase-config.js"></script>
+  <script src="backend-api.js"></script>
   <script>
     document.addEventListener('input', event => {
       const input = event.target;
@@ -1551,10 +1553,61 @@
       if (voteInput && !voteInput.value) voteInput.value = id;
       showToast('เข้าสู่ระบบนักศึกษาแล้ว: ' + displayName);
     }
-    function handleAdminLogin(e) {
+    function useLiveBackend() {
+      return Boolean(window.UTCC_API && typeof window.UTCC_API.isEnabled === 'function' && window.UTCC_API.isEnabled());
+    }
+    async function syncFromSupabase() {
+      if (!useLiveBackend()) return;
+      try {
+        if (isAdmin()) {
+          const rows = await window.UTCC_API.listRegistrations();
+          if (Array.isArray(rows)) {
+            registrations = rows.map(r => ({
+              id: r.id,
+              fullName: r.full_name,
+              nickname: r.nickname,
+              studentId: r.student_id,
+              year: r.year_level,
+              major: r.major,
+              contactType: r.contact_type,
+              contactHandle: r.contact_handle,
+              evidenceUrl: '',
+              evidencePath: r.evidence_path,
+              evidenceName: r.evidence_name || 'evidence',
+              status: r.status,
+              rejectReason: r.reject_reason || '',
+              createdAt: r.created_at
+            }));
+          }
+        }
+        renderAll();
+      } catch (err) {
+        showToast('ซิงก์ข้อมูล Supabase ไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+      }
+    }
+    async function handleAdminLogin(e) {
       e.preventDefault();
       const user = document.getElementById('login-admin-id').value.trim();
       const pass = document.getElementById('login-admin-pass').value;
+      if (useLiveBackend()) {
+        try {
+          const { session, profile } = await window.UTCC_API.signIn(user, pass);
+          if (!profile || profile.role !== 'admin') {
+            await window.UTCC_API.signOut();
+            showToast('บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ (Admin)');
+            return;
+          }
+          saveSession({ role: 'admin', id: session.user.id, displayName: profile.display_name || 'Admin' });
+          applyAuthState();
+          closeLoginModal();
+          document.getElementById('login-admin-pass').value = '';
+          await syncFromSupabase();
+          showToast('เข้าสู่ระบบแอดมิน (Supabase) เรียบร้อยแล้ว');
+        } catch (err) {
+          showToast('เข้าสู่ระบบไม่สำเร็จ: ' + (err && err.message ? err.message : 'ตรวจสอบอีเมล/รหัสผ่าน'));
+        }
+        return;
+      }
       if (user === 'admin' && pass === 'utcc2026') {
         saveSession({ role: 'admin', id: user, displayName: 'Admin' });
         applyAuthState();
@@ -1565,7 +1618,10 @@
         showToast('รหัสผู้ใช้หรือรหัสผ่านแอดมินไม่ถูกต้อง');
       }
     }
-    function logoutUser() {
+    async function logoutUser() {
+      if (useLiveBackend()) {
+        await window.UTCC_API.signOut();
+      }
       saveSession(null);
       applyAuthState();
       showToast('ออกจากระบบเรียบร้อยแล้ว');
