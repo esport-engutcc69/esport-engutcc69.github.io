@@ -184,6 +184,14 @@
       });
     },
 
+    async getStatusHistory(studentId) {
+      return req('/rest/v1/rpc/get_status_history', {
+        method: 'POST',
+        headers: { apikey: cfg().SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_student_id: studentId })
+      });
+    },
+
     // Voting
     async submitVote({ studentId, gameId, customGameName }) {
       await this.ensureSession();
