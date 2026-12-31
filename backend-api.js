@@ -102,8 +102,21 @@
 
     getStoredSession: loadToken,
 
+    async ensureSession() {
+      const tok = loadToken();
+      if (tok && tok.user && tok.expires_at * 1000 > Date.now() + 60000) return;
+      saveToken(null);
+      const data = await req('/auth/v1/signup', {
+        method: 'POST',
+        headers: headers(),
+        body: JSON.stringify({})
+      });
+      saveToken(data);
+    },
+
     // Evidence Upload (Private Bucket)
     async uploadEvidence(file) {
+      await this.ensureSession();
       const tok = loadToken();
       if (!tok || !tok.user) throw new Error('กรุณาเข้าสู่ระบบก่อนอัปโหลดหลักฐาน');
       const bucket = cfg().EVIDENCE_BUCKET || 'evidence';
@@ -164,6 +177,7 @@
 
     // Voting
     async submitVote({ studentId, gameId, customGameName }) {
+      await this.ensureSession();
       return req('/rest/v1/game_votes', {
         method: 'POST',
         headers: headers({ Prefer: 'return=representation' }),
