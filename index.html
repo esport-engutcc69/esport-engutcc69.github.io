@@ -453,6 +453,25 @@
       #tab-overview, #tab-register, #tab-vote { padding-top: 16px; }
     }
     .podium-section { width: 100%; max-width: none; margin-left: 0; margin-right: 0; padding: 14px 12px; }
+    .overview-extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .overview-extras .podium-section { width: 100%; max-width: none; margin: 0; }
+    .resource-card { min-width: 0; padding: 14px 12px; border-radius: 22px; }
+    .resource-card h2 { font-size: 19px; margin: 0 0 10px; }
+    .resource-art { aspect-ratio: 320 / 190; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; gap: 8px; color: white; font-weight: 700; }
+    .discord-art { background: linear-gradient(135deg, #383d87, #6975db); }
+    .live-art { background: linear-gradient(135deg, #5e1832, #b32d55); }
+    .resource-art svg { width: 32%; max-width: 84px; height: auto; }
+    .resource-card p { color: var(--text-soft); font-size: 12px; margin: 10px 0; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .resource-links a { display: inline-block; border: 1px solid #b8b8c2; border-radius: 9px; padding: 5px 10px; color: #62203a; font-size: 12px; font-weight: 600; text-decoration: none; }
+    .resource-links a:hover { background: #e1d7df; }
+    @media (max-width: 767px) {
+      .overview-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .overview-extras .podium-section { grid-column: 1 / -1; }
+      .resource-card { padding: 10px 8px; border-radius: 12px; }
+      .resource-card h2 { font-size: 15px; }
+      .resource-links a { padding: 4px 6px; }
+    }
     .podium-stage { max-width: none; gap: 5px; }
     .podium-game { min-height: 58px; padding: 6px 2px; }
     .podium-game strong { font-size: 12px; }
@@ -1136,6 +1155,7 @@
         </div>
       </div>
 
+      <div class="overview-extras">
       <section class="podium-section glass-card" aria-label="อันดับเกมจากผลโหวต">
         <svg class="trophy-art" viewBox="0 0 320 190" role="img" aria-label="ถ้วยรางวัลบนแท่นอันดับ 2 1 และ 3" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -1169,6 +1189,38 @@
 </svg>
         <div class="podium-stage" id="game-podium" aria-live="polite"></div>
       </section>
+      <section class="resource-card glass-card">
+        <h2>Discord</h2>
+        <div class="resource-art discord-art" aria-hidden="true">
+          <svg viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+            <path d="M13 8h54q7 0 7 7v30q0 7-7 7H42L27 61v-9H13q-7 0-7-7V15q0-7 7-7z"/>
+            <g fill="currentColor" stroke="none"><circle cx="27" cy="30" r="4"/><circle cx="40" cy="30" r="4"/><circle cx="53" cy="30" r="4"/></g>
+          </svg>
+          <span>Community</span>
+        </div>
+        <p>สำหรับการแข่งขันและติดต่อแจ้งปัญหา</p>
+        <div class="resource-links">
+          <a href="https://discord.gg/aR2DNW7PYv">เข้า Discord</a>
+        </div>
+      </section>
+      <section class="resource-card glass-card">
+        <h2>ไลฟ์สด</h2>
+        <div class="resource-art live-art" aria-hidden="true">
+          <svg viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <rect x="5" y="8" width="70" height="47" rx="8"/>
+            <path d="M34 20l17 11-17 11z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Ross · Live</span>
+        </div>
+        <p>Ross (@rossisready)</p>
+        <div class="resource-links">
+          <a href="https://www.youtube.com/@rossisready">YT</a>
+          <a href="https://www.facebook.com/rossisready">FB</a>
+          <a href="https://www.instagram.com/rossisready/">IG</a>
+          <a href="https://www.tiktok.com/@rossisready">TT</a>
+        </div>
+      </section>
+      </div>
 
 
       <div class="status-checker glass-card hidden">
