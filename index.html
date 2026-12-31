@@ -152,7 +152,11 @@
       transition: all 0.16s ease;
       white-space: nowrap;
     }
-    .nav-tab:hover { background: rgba(107, 114, 128, 0.1); color: var(--text-main); }
+    .nav-tab:not(:disabled):hover { background: rgba(107, 114, 128, 0.1); color: var(--text-main); }
+    .nav-tab:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
     .nav-tab.active {
       background: var(--burgundy-soft);
       color: var(--burgundy);
@@ -1007,7 +1011,7 @@
 
       <nav class="desktop-nav" aria-label="เมนูหลัก">
         <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
-        <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
+        <button data-nav="register" class="nav-tab" onclick="switchTab('register')" disabled aria-disabled="true" title="ปิดใช้งานชั่วคราว">ลงทะเบียน</button>
         <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
         <div class="nav-divider"></div>
         <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
@@ -1024,7 +1028,7 @@
 
     <div class="mobile-nav">
       <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
-      <button data-nav="register" class="nav-tab" onclick="switchTab('register')">ลงทะเบียน</button>
+      <button data-nav="register" class="nav-tab" onclick="switchTab('register')" disabled aria-disabled="true" title="ปิดใช้งานชั่วคราว">ลงทะเบียน</button>
       <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
       <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
         แอดมิน
@@ -1871,6 +1875,10 @@
     }
 
     function switchTab(tab) {
+      if (tab === 'register') {
+        showToast('ปิดใช้งานเมนูลงทะเบียนชั่วคราว');
+        return;
+      }
       if (tab === 'admin' && !isAdmin()) {
         showToast('กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินก่อนใช้งานหน้านี้');
         openLoginModal('admin');
