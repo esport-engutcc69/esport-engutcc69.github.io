@@ -1725,7 +1725,6 @@
     }
     renderPhaseNews();
 
-    const STORAGE_REG_KEY = 'utcc_eng_esports_registrations_v1';
     const STORAGE_VOTES_KEY = 'utcc_eng_esports_votes_v1';
 
     const GAMES = [
@@ -1907,7 +1906,7 @@
       ];
     }
 
-    let registrations = loadData(STORAGE_REG_KEY, getDefaultRegistrations);
+    let registrations = [];
     let votes = loadData(STORAGE_VOTES_KEY, getDefaultVotes);
     let adminFilter = 'all';
     let uploadedEvidenceData = '';
@@ -1930,7 +1929,6 @@
     }
 
     function saveData() {
-      localStorage.setItem(STORAGE_REG_KEY, JSON.stringify(registrations));
       localStorage.setItem(STORAGE_VOTES_KEY, JSON.stringify(votes));
     }
 
@@ -2011,11 +2009,8 @@
       }
 
       if (!useLiveBackend()) {
-        const duplicate = registrations.find(r => r.studentId === studentId && r.status !== 'rejected');
-        if (duplicate) {
-          showToast(`รหัส ${studentId} ลงทะเบียนไว้แล้ว (${statusLabel(duplicate.status)})`);
-          return;
-        }
+        showToast('ยังไม่สามารถส่งข้อมูลลงทะเบียนเข้า Supabase ได้ กรุณาลองใหม่ภายหลัง');
+        return;
       }
 
       let evidencePath = '';
@@ -2066,7 +2061,6 @@
       };
 
       registrations.unshift(record);
-      saveData();
       renderAll();
 
       const voteInput = document.getElementById('vote-student-id');
