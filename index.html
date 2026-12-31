@@ -939,6 +939,51 @@
       #tab-overview .phase-card h3 { font-size: 11px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
       #tab-overview .phase-card p { display: none; }
     }
+    /* Admin dashboard contrast */
+    #tab-admin > div:first-child .section-head h2 { color: #f4f4f5; }
+    #tab-admin > div:first-child .section-head > div { color: #e7a9bd !important; }
+    #tab-admin > div:first-child > .btn {
+      color: #f5f5f5;
+      background: #383838;
+      border: 1px solid #727272;
+    }
+    #tab-admin > div:first-child > .btn:hover { background: #494949; }
+    #tab-admin .glass-card {
+      background: #e1e1e1;
+      color: #242424;
+      border-color: #a6a6a6;
+    }
+    #tab-admin .stat-label,
+    #tab-admin .empty-state,
+    #tab-admin thead tr { color: #494949; }
+    #tab-admin .table-toolbar,
+    #tab-admin tbody tr,
+    #tab-admin .mobile-card-item { border-color: #b6b6b6; }
+    #tab-admin .filter-btn {
+      background: #cecece;
+      color: #303030;
+      border: 1px solid #a9a9a9;
+    }
+    #tab-admin .filter-btn:hover { background: #bdbdbd; }
+    #tab-admin .filter-btn.active {
+      background: #800020;
+      border-color: #800020;
+      color: #fff;
+    }
+    #tab-admin .search-input {
+      color: #242424;
+      background: #f3f3f3;
+      border-color: #a4a4a4;
+    }
+    #tab-admin .search-input::placeholder { color: #555; opacity: 1; }
+    #tab-admin .vote-mini { color: #242424; background: #d3d3d3; border-color: #aaa; }
+    #tab-admin .vote-mini.leader { background: #ead5dc; border-color: #a76277; }
+    #tab-admin .table-wrap { overflow-x: auto; }
+    @media (max-width: 767px) {
+      #tab-admin .table-toolbar { padding: 14px 12px; }
+      #tab-admin .search-input { max-width: none; }
+      #tab-admin > div:first-child > .btn { white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -1442,7 +1487,7 @@
       <form id="student-login-form" class="stack-4" onsubmit="handleStudentLogin(event)">
         <div class="field">
           <label>รหัสนักศึกษา <span class="req">*</span></label>
-          <input id="login-student-id" class="input tabular-nums" data-student-id required type="text" inputmode="numeric" placeholder="เช่น 6605100101" />
+<input id="login-student-id" class="input tabular-nums" data-student-id required type="text" inputmode="numeric" maxlength="13" pattern="[0-9]{13}" title="กรุณากรอกรหัสนักศึกษาเป็นตัวเลข 13 หลักเท่านั้น" placeholder="เช่น 2410711102000" />
         </div>
         <div class="field">
           <label>ชื่อที่ต้องการแสดง (ไม่บังคับ)</label>
