@@ -458,9 +458,10 @@
     .resource-card { min-width: 0; padding: 14px 12px; border-radius: 22px; }
     .resource-card h2 { font-size: 19px; margin: 0 0 10px; }
     .resource-art { aspect-ratio: 320 / 190; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; gap: 8px; color: white; font-weight: 700; }
-    .discord-art { background: linear-gradient(135deg, #383d87, #6975db); }
-    .live-art { background: linear-gradient(135deg, #5e1832, #b32d55); }
-    .resource-art svg { width: 32%; max-width: 84px; height: auto; }
+    .resource-art { overflow: hidden; }
+    .resource-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .discord-art { background: #5865f2; }
+    .live-art { background: #0b0b0b; }
     .resource-card p { color: var(--text-soft); font-size: 12px; margin: 10px 0; }
     .resource-links { display: flex; flex-wrap: wrap; gap: 6px; }
     .resource-links a { display: inline-block; border: 1px solid #b8b8c2; border-radius: 9px; padding: 5px 10px; color: #62203a; font-size: 12px; font-weight: 600; text-decoration: none; }
@@ -1191,12 +1192,8 @@
       </section>
       <section class="resource-card glass-card">
         <h2>Discord</h2>
-        <div class="resource-art discord-art" aria-hidden="true">
-          <svg viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
-            <path d="M13 8h54q7 0 7 7v30q0 7-7 7H42L27 61v-9H13q-7 0-7-7V15q0-7 7-7z"/>
-            <g fill="currentColor" stroke="none"><circle cx="27" cy="30" r="4"/><circle cx="40" cy="30" r="4"/><circle cx="53" cy="30" r="4"/></g>
-          </svg>
-          <span>Community</span>
+        <div class="resource-art discord-art">
+          <img src="assets/discord-logo.png" alt="โลโก้ Discord" />
         </div>
         <p>สำหรับการแข่งขันและติดต่อแจ้งปัญหา</p>
         <div class="resource-links">
@@ -1205,12 +1202,8 @@
       </section>
       <section class="resource-card glass-card">
         <h2>ไลฟ์สด</h2>
-        <div class="resource-art live-art" aria-hidden="true">
-          <svg viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-            <rect x="5" y="8" width="70" height="47" rx="8"/>
-            <path d="M34 20l17 11-17 11z" fill="currentColor" stroke="none"/>
-          </svg>
-          <span>Ross · Live</span>
+        <div class="resource-art live-art">
+          <img src="assets/ross-logo.png" alt="โลโก้ Ross" />
         </div>
         <p>Ross (@rossisready)</p>
         <div class="resource-links">
