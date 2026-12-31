@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UTCC Engineering Esports 2026 — Phase 1: ลงทะเบียน &amp; โหวตเกม</title>
+  <title>UTCC Engineering Esports 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1012,7 +1012,9 @@
       <nav class="desktop-nav" aria-label="เมนูหลัก">
         <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
         <button data-nav="register" class="nav-tab hidden" onclick="switchTab('register')" disabled aria-disabled="true" title="ปิดใช้งานชั่วคราว">ลงทะเบียน</button>
-        <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+        <button data-nav="vote" data-phase-nav="voting" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+        <button data-nav="announcements" data-phase-nav="announcement" class="nav-tab hidden" onclick="switchTab('announcements')">ประกาศเกม</button>
+        <button data-nav="teams" data-phase-nav="teams" class="nav-tab hidden" onclick="switchTab('teams')">ลงทะเบียนทีม</button>
         <div class="nav-divider"></div>
         <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1029,7 +1031,9 @@
     <div class="mobile-nav">
       <button data-nav="overview" class="nav-tab" onclick="switchTab('overview')">หน้าแรก</button>
       <button data-nav="register" class="nav-tab hidden" onclick="switchTab('register')" disabled aria-disabled="true" title="ปิดใช้งานชั่วคราว">ลงทะเบียน</button>
-      <button data-nav="vote" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+      <button data-nav="vote" data-phase-nav="voting" class="nav-tab" onclick="switchTab('vote')">โหวตเกม</button>
+      <button data-nav="announcements" data-phase-nav="announcement" class="nav-tab hidden" onclick="switchTab('announcements')">ประกาศเกม</button>
+      <button data-nav="teams" data-phase-nav="teams" class="nav-tab hidden" onclick="switchTab('teams')">ลงทะเบียนทีม</button>
       <button data-nav="admin" class="nav-tab" onclick="switchTab('admin')">
         แอดมิน
         <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
@@ -1073,7 +1077,7 @@
             <div class="hero-badge"><span class="dot"></span> ข่าวประจำเฟส</div>
             <h1 id="news-title"></h1>
             <p class="news-note" id="news-note"></p>
-            <div class="btn-row news-actions"><button type="button" class="btn btn-primary" onclick="switchTab('vote')">โหวตเกมที่อยากแข่ง</button></div>
+            <div class="btn-row news-actions"><button id="phase-action" type="button" class="btn btn-primary">โหวตเกมที่อยากแข่ง</button></div>
           </div>
         </div>      </article>
       <div class="grid-4">
@@ -1108,8 +1112,8 @@
             <span class="badge badge-solid">กำลังเปิด</span>
           </div>
 <svg class="phase-image" viewBox="0 0 320 135" role="img" aria-label="ภาพประกอบการโหวตเกม" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg0" x2="1" y2="1"><stop stop-color="#242330"/><stop offset="1" stop-color="#68253f"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#ffe0a5"/><stop offset="1" stop-color="#b56c38"/></linearGradient></defs><rect width="320" height="135" rx="12" fill="url(#bg0)"/><g stroke="#dc8ca7" opacity=".18"><path d="M0 107h320M0 118h320M0 129h320M35 135l55-46m18 46 23-46m47 46-10-46m68 46-39-46m98 46-65-46"/></g><g fill="#f0a3bc" opacity=".7"><circle cx="28" cy="29" r="2"/><circle cx="283" cy="32" r="2"/><path d="M51 51l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM270 65l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><g transform="translate(70 22) rotate(-10 76 45)"><rect x="28" y="5" width="98" height="80" rx="9" fill="#272331" stroke="#d987a3" stroke-width="2"/><path d="M43 24h50M43 37h34M43 50h40" stroke="#d9a9b9" stroke-width="4" stroke-linecap="round"/><rect x="89" y="42" width="25" height="25" rx="5" fill="#a72f57"/><path d="M95 54l5 5 9-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(153 58) rotate(10 45 25)"><path d="M15 4 Q25 0 35 6h30q14-8 20 4l10 30q2 11-9 12L66 37H35L17 52Q4 53 6 40z" fill="#a83b64" stroke="#efacc5" stroke-width="2"/><path d="M20 14v16m-8-8h16" stroke="#432337" stroke-width="5"/><g fill="#f2b4cd"><circle cx="75" cy="16" r="4"/><circle cx="84" cy="23" r="4"/><circle cx="67" cy="23" r="4"/><circle cx="75" cy="30" r="4"/></g></g></svg>
-                    <h3>ลงทะเบียน &amp; โหวตเกม</h3>
-          <p>ยืนยันสิทธิ์นักศึกษาคณะวิศวะฯ พร้อมโหวตคัดเลือกเกมหลักที่จะใช้แข่งขัน</p>
+                    <h3>โหวตเกม</h3>
+          <p>โหวตคัดเลือกเกมหลักที่จะใช้แข่งขัน</p>
         </div>
         <div class="phase-card glass-subtle">
           <div class="phase-head">
@@ -1117,8 +1121,8 @@
             <span class="badge badge-neutral">เร็วๆ นี้</span>
           </div>
 <svg class="phase-image" viewBox="0 0 320 135" role="img" aria-label="ภาพประกอบการสมัครทีม" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg1" x2="1" y2="1"><stop stop-color="#242330"/><stop offset="1" stop-color="#68253f"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#ffe0a5"/><stop offset="1" stop-color="#b56c38"/></linearGradient></defs><rect width="320" height="135" rx="12" fill="url(#bg1)"/><g stroke="#dc8ca7" opacity=".18"><path d="M0 107h320M0 118h320M0 129h320M35 135l55-46m18 46 23-46m47 46-10-46m68 46-39-46m98 46-65-46"/></g><g fill="#f0a3bc" opacity=".7"><circle cx="28" cy="29" r="2"/><circle cx="283" cy="32" r="2"/><path d="M51 51l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM270 65l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><g transform="translate(51 31)"><rect width="90" height="57" rx="6" fill="#242430" stroke="#d77a9c" stroke-width="2"/><rect x="6" y="6" width="78" height="43" rx="3" fill="#713451"/><path d="M18 39l18-18 13 10 17-19" fill="none" stroke="#e69cba" stroke-width="3"/><path d="M45 57v11m-19 1h38" stroke="#c58ba1" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(143 20)"><rect width="112" height="70" rx="7" fill="#242430" stroke="#eea6c0" stroke-width="2"/><rect x="7" y="7" width="98" height="54" rx="3" fill="#61314c"/><g fill="#f2b4cd"><circle cx="34" cy="27" r="8"/><circle cx="57" cy="23" r="9"/><circle cx="80" cy="27" r="8"/><path d="M20 49q0-14 14-14t14 14m-5 0q0-18 14-18t15 18m-5 0q0-14 14-14t14 14"/></g><path d="M56 70v13m-24 1h48" stroke="#d39ab0" stroke-width="4" stroke-linecap="round"/></g></svg>
-                    <h3>ประกาศเกม &amp; สมัครทีม</h3>
-          <p>สรุปเกมที่คะแนนสูงสุด เปิดรับสมัครรายชื่อทีม และแบ่งสายการแข่งขัน</p>
+                    <h3>ประกาศเกม</h3>
+          <p>ประกาศรายชื่อเกมที่ได้รับเลือกให้จัดการแข่งขัน</p>
         </div>
         <div class="phase-card glass-subtle" aria-label="Phase 3">
           <div class="phase-head">
@@ -1126,7 +1130,8 @@
             <span class="badge badge-neutral">Coming Soon</span>
           </div>
           <div class="phase-image phase-question" aria-hidden="true">?</div>
-          <h3>Coming Soon</h3>
+          <h3>ลงทะเบียนทีม</h3>
+          <p>ลงทะเบียนทีมสำหรับเกมที่ประกาศจัดแข่งขัน</p>
           
         </div>
       </div>
@@ -1336,6 +1341,49 @@
     </section>
 
     <!-- ==================== TAB 4: ADMIN ==================== -->
+    <section id="tab-announcements" class="tab-panel max-w-form stack-5 fade-in hidden">
+      <div class="section-head">
+        <h2>ประกาศเกมแข่งขัน</h2>
+        <p>รายชื่อเกมที่ได้รับเลือกให้จัดการแข่งขัน</p>
+      </div>
+      <div class="form-card glass-card stack-4">
+        <p id="announcement-empty">ยังไม่มีประกาศรายชื่อเกม</p>
+        <ul id="announced-game-list" class="hidden"></ul>
+      </div>
+    </section>
+
+    <section id="tab-teams" class="tab-panel max-w-form stack-5 fade-in hidden">
+      <div class="section-head">
+        <h2>ลงทะเบียนทีม</h2>
+        <p>กรอกข้อมูลทีมสำหรับเกมที่ประกาศจัดแข่งขัน</p>
+      </div>
+      <form id="team-form" class="form-card glass-card stack-5">
+        <p class="field-hint">แบบฟอร์มตัวอย่างสำหรับเฟส 3 ยังไม่ส่งข้อมูลเข้าฐานข้อมูล</p>
+        <div class="field">
+          <label for="team-game">เกมแข่งขัน</label>
+          <select id="team-game" name="game" class="select" required></select>
+        </div>
+        <div class="field">
+          <label for="team-name">ชื่อทีม</label>
+          <input id="team-name" name="team" class="input" required />
+        </div>
+        <div class="field">
+          <label for="team-captain">ชื่อหัวหน้าทีม</label>
+          <input id="team-captain" name="captain" class="input" required />
+        </div>
+        <div class="field">
+          <label for="team-contact">ช่องทางติดต่อหัวหน้าทีม</label>
+          <input id="team-contact" name="contact" class="input" required />
+        </div>
+        <div class="field">
+          <label for="team-members">รายชื่อสมาชิกทีม</label>
+          <textarea id="team-members" name="members" class="input" rows="4" required></textarea>
+        </div>
+        <button id="team-review" type="submit" class="btn btn-primary">ตรวจสอบข้อมูลทีม</button>
+        <p id="team-preview" role="status" class="hidden" style="white-space:pre-line;"></p>
+      </form>
+    </section>
+
     <section id="tab-notify" class="tab-panel max-w-form stack-5 fade-in hidden">
       <div class="section-head">
         <h2>แจ้งเตือน</h2>
@@ -1808,22 +1856,54 @@
     }
     // Change activeNewsPhase to display another phase.
     const phaseNews = {
-      voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · 1 รหัสนักศึกษา / 1 สิทธิ์โหวต' },
-      teams: { title: 'เฟสที่ 2', note: 'หมายเหตุ: ติดตามประกาศรายชื่อเกมและกำหนดการสมัครทีม' },
-      competition: { title: 'เฟสที่ 3', note: 'หมายเหตุ: ติดตามตารางการแข่งขันและผลการแข่งขัน' }
+      voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · 1 รหัสนักศึกษา / 1 สิทธิ์โหวต', action: 'โหวตเกมที่อยากแข่ง', tab: 'vote' },
+      announcement: { title: 'เฟสที่ 2', note: 'หมายเหตุ: ติดตามรายชื่อเกมที่ได้รับเลือกให้จัดแข่งขัน', action: 'ดูประกาศเกม', tab: 'announcements' },
+      teams: { title: 'เฟสที่ 3', note: 'หมายเหตุ: ลงทะเบียนทีมสำหรับเกมที่ประกาศจัดแข่งขัน', action: 'ลงทะเบียนทีม', tab: 'teams' }
     };
     const activeNewsPhase = 'voting';
+    // Add confirmed games here when the announcement is ready.
+    const announcedGames = [];
+    function renderAnnouncedGames() {
+      const list = document.getElementById('announced-game-list');
+      const select = document.getElementById('team-game');
+      list.replaceChildren();
+      select.replaceChildren();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'เลือกเกม';
+      select.appendChild(placeholder);
+      announcedGames.forEach(name => {
+        const item = document.createElement('li');
+        item.textContent = name;
+        list.appendChild(item);
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+      list.classList.toggle('hidden', announcedGames.length === 0);
+      document.getElementById('announcement-empty').classList.toggle('hidden', announcedGames.length > 0);
+      document.getElementById('team-review').disabled = announcedGames.length === 0;
+    }
     function renderPhaseNews() {
       const news = phaseNews[activeNewsPhase];
       document.getElementById('news-title').textContent = news.title;
       document.getElementById('news-note').textContent = news.note;
-      const phases = ['voting', 'teams', 'competition'];
+      const action = document.getElementById('phase-action');
+      action.textContent = news.action;
+      action.onclick = () => switchTab(news.tab);
+      document.querySelectorAll('[data-phase-nav]').forEach(button => {
+        button.classList.toggle('hidden', button.dataset.phaseNav !== activeNewsPhase);
+      });
+      document.querySelector('#tab-overview .podium-section').classList.toggle('hidden', activeNewsPhase !== 'voting');
+      const phases = ['voting', 'announcement', 'teams'];
       const currentIndex = phases.indexOf(activeNewsPhase);
       document.querySelectorAll('#tab-overview .phase-card').forEach((card, index) => {
         const active = index === currentIndex;
         card.classList.toggle('active-phase', active);
         card.classList.toggle('glass-card', active);
         card.classList.toggle('glass-subtle', !active);
+        card.querySelector('.phase-tag').classList.toggle('accent', active);
         const badge = card.querySelector('.phase-head .badge');
         if (badge) {
           badge.textContent = active ? 'กำลังเปิด' : index < currentIndex ? 'สิ้นสุดแล้ว' : index === 2 ? 'Coming Soon' : 'เร็วๆ นี้';
@@ -1833,6 +1913,14 @@
       });
     }
     renderPhaseNews();
+    renderAnnouncedGames();
+    document.getElementById('team-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const preview = document.getElementById('team-preview');
+      preview.textContent = `เกม: ${data.get('game')}\nทีม: ${data.get('team')}\nหัวหน้าทีม: ${data.get('captain')}\nติดต่อ: ${data.get('contact')}\nสมาชิก: ${data.get('members')}\nยังไม่ได้ส่งข้อมูล`;
+      preview.classList.remove('hidden');
+    });
 
 
     const GAMES = [
