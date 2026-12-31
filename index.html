@@ -332,6 +332,21 @@
     html:not(.admin-preview) [data-nav="admin"],
     html:not(.admin-preview) .nav-divider,
     html:not(.admin-preview) button[onclick="switchTab('admin')"] { display: none !important; }
+
+    /* Auth Header Controls & Login Modal */
+    .auth-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .auth-user-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 500; background: rgba(107, 114, 128, 0.14); border: 1px solid rgba(156, 163, 175, 0.35); color: #f4f4f5; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .auth-user-chip.is-admin { background: rgba(128, 0, 32, 0.22); border-color: rgba(228, 90, 131, 0.5); color: #ffd6e0; }
+    .auth-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 0.16s ease; white-space: nowrap; border: 1px solid rgba(156, 163, 175, 0.35); background: rgba(255, 255, 255, 0.08); color: #f4f4f5; }
+    .auth-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .auth-btn.primary { background: var(--burgundy); border-color: rgba(228, 90, 131, 0.45); color: #fff; }
+    .auth-btn.primary:hover { background: var(--burgundy-dark); }
+    .login-role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: #f4f4f5; border: 1px solid #e4e4e7; }
+    .login-role-btn { padding: 8px 10px; border-radius: 9px; border: none; font-size: 12.5px; font-weight: 600; cursor: pointer; background: transparent; color: #71717a; transition: all 0.16s ease; }
+    .login-role-btn.active { background: #fff; color: var(--burgundy); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+    .demo-hint { padding: 9px 12px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; background: rgba(128, 0, 32, 0.05); border: 1px solid rgba(128, 0, 32, 0.16); color: #52525b; }
+    @media (max-width: 767px) { .header-auth-desktop { display: none !important; } }
+    @media (min-width: 768px) { .mobile-auth-btn { display: none !important; } }
     .news-hero .news-actions { margin-top: 16px; }
     .news-hero .news-actions .btn { color: #ffffff; text-shadow: 0 0 6px rgba(255, 255, 255, .85), 0 0 14px rgba(255, 255, 255, .55); background: #a71443; border-color: #e45a83; font-size: 20px; font-weight: 600; min-height: 56px; min-width: min(260px, 100%); padding: 12px 24px; border-radius: 14px; }
     .news-hero .news-actions .btn:hover { background: #861034; }
@@ -956,7 +971,7 @@
         </button>
       </nav>
 
-      <span class="phase-pill glass-subtle">Phase 1 · Registration &amp; Voting</span>
+      <div id="auth-header-controls" class="auth-controls header-auth-desktop"></div>
     </div>
 
     <div class="mobile-nav">
@@ -967,6 +982,7 @@
         แอดมิน
         <span id="nav-pending-badge-mobile" class="pending-badge hidden">0</span>
       </button>
+      <button id="mobile-auth-trigger" class="nav-tab mobile-auth-btn" onclick="handleMobileAuthClick()" style="margin-left:auto;">เข้าสู่ระบบ</button>
     </div>
   </header>
 
@@ -1403,6 +1419,50 @@
     </div>
   </div>
 
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-box sm stack-4 fade-in">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <h3 style="margin:0; font-size:17px;">เข้าสู่ระบบ</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:var(--text-soft);">ENG UTCC Esports 2026</p>
+        </div>
+        <button class="icon-close" onclick="closeLoginModal()" aria-label="ปิด">&times;</button>
+      </div>
+
+      <div class="login-role-tabs">
+        <button type="button" data-role="student" class="login-role-btn active" onclick="setLoginRole('student')">นักศึกษา</button>
+        <button type="button" data-role="admin" class="login-role-btn" onclick="setLoginRole('admin')">ผู้ดูแลระบบ (Admin)</button>
+      </div>
+
+      <form id="student-login-form" class="stack-4" onsubmit="handleStudentLogin(event)">
+        <div class="field">
+          <label>รหัสนักศึกษา <span class="req">*</span></label>
+          <input id="login-student-id" class="input tabular-nums" data-student-id required type="text" inputmode="numeric" placeholder="เช่น 6605100101" />
+        </div>
+        <div class="field">
+          <label>ชื่อที่ต้องการแสดง (ไม่บังคับ)</label>
+          <input id="login-student-name" class="input" type="text" placeholder="หากเคยลงทะเบียน ระบบจะดึงชื่อให้อัตโนมัติ" />
+        </div>
+        <div class="demo-hint">โหมดสาธิต Frontend: หลังเชื่อม Supabase / Backend จะเปลี่ยนเป็นระบบยืนยันตัวตนจริง</div>
+        <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบนักศึกษา</button>
+      </form>
+
+      <form id="admin-login-form" class="stack-4 hidden" onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label>รหัสผู้ใช้แอดมิน <span class="req">*</span></label>
+          <input id="login-admin-id" class="input" required type="text" placeholder="เช่น admin" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>รหัสผ่าน <span class="req">*</span></label>
+          <input id="login-admin-pass" class="input" required type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" />
+        </div>
+        <div class="demo-hint">โหมดทดสอบ UI (ห้ามใช้บนระบบจริง): ใช้ <strong>admin</strong> / <strong>utcc2026</strong> เพื่อปลดล็อกเมนูแอดมิน</div>
+        <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบแอดมิน</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
@@ -1413,8 +1473,103 @@
         input.value = input.value.replace(/[^0-9]/g, '').slice(0, 13);
       }
     });
-    const adminPreview = new URLSearchParams(location.search).get('view') === 'admin';
-    if (adminPreview) document.documentElement.classList.add('admin-preview');
+    const STORAGE_SESSION_KEY = 'utcc_eng_esports_session_v1';
+    let currentSession = loadSession();
+    let loginRole = 'student';
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+    function saveSession(session) {
+      currentSession = session;
+      if (session) localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(STORAGE_SESSION_KEY);
+    }
+    function isAdmin() {
+      return Boolean(currentSession && currentSession.role === 'admin');
+    }
+    function applyAuthState() {
+      const adminActive = isAdmin();
+      document.documentElement.classList.toggle('admin-preview', adminActive);
+      renderAuthHeader();
+      if (!adminActive) {
+        const adminPanel = document.getElementById('tab-admin');
+        if (adminPanel && !adminPanel.classList.contains('hidden')) switchTab('overview');
+      }
+    }
+    function renderAuthHeader() {
+      const wrap = document.getElementById('auth-header-controls');
+      const mobileBtn = document.getElementById('mobile-auth-trigger');
+      if (!currentSession) {
+        if (wrap) wrap.innerHTML = '<button class="auth-btn primary" onclick="openLoginModal(\'student\')">เข้าสู่ระบบ</button>';
+        if (mobileBtn) mobileBtn.textContent = 'เข้าสู่ระบบ';
+        return;
+      }
+      const label = currentSession.role === 'admin' ? 'Admin' : escapeHtml(currentSession.displayName || currentSession.id);
+      const chipClass = currentSession.role === 'admin' ? 'auth-user-chip is-admin' : 'auth-user-chip';
+      if (wrap) {
+        wrap.innerHTML = '<span class="' + chipClass + '">' + label + '</span>'
+          + '<button class="auth-btn" onclick="logoutUser()">ออกจากระบบ</button>';
+      }
+      if (mobileBtn) mobileBtn.textContent = 'ออก (' + (currentSession.role === 'admin' ? 'Admin' : 'นศ.') + ')';
+    }
+    function handleMobileAuthClick() {
+      if (currentSession) logoutUser();
+      else openLoginModal('student');
+    }
+    function openLoginModal(role) {
+      setLoginRole(role || 'student');
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+    function setLoginRole(role) {
+      loginRole = role;
+      document.querySelectorAll('.login-role-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === role);
+      });
+      document.getElementById('student-login-form').classList.toggle('hidden', role !== 'student');
+      document.getElementById('admin-login-form').classList.toggle('hidden', role !== 'admin');
+    }
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-student-id').value.trim();
+      const customName = document.getElementById('login-student-name').value.trim();
+      if (!id) return;
+      const matched = registrations.find(r => r.studentId === id);
+      const displayName = customName || (matched ? (matched.nickname || matched.fullName) : id);
+      saveSession({ role: 'student', id, displayName });
+      applyAuthState();
+      closeLoginModal();
+      const voteInput = document.getElementById('vote-student-id');
+      if (voteInput && !voteInput.value) voteInput.value = id;
+      showToast('เข้าสู่ระบบนักศึกษาแล้ว: ' + displayName);
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-admin-id').value.trim();
+      const pass = document.getElementById('login-admin-pass').value;
+      if (user === 'admin' && pass === 'utcc2026') {
+        saveSession({ role: 'admin', id: user, displayName: 'Admin' });
+        applyAuthState();
+        closeLoginModal();
+        document.getElementById('login-admin-pass').value = '';
+        showToast('เข้าสู่ระบบแอดมินแล้ว · เมนูจัดการระบบเปิดใช้งาน');
+      } else {
+        showToast('รหัสผู้ใช้หรือรหัสผ่านแอดมินไม่ถูกต้อง');
+      }
+    }
+    function logoutUser() {
+      saveSession(null);
+      applyAuthState();
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
     // Change activeNewsPhase to display another phase.
     const phaseNews = {
       voting: { title: 'เฟสที่ 1', note: 'หมายเหตุ: สำหรับนักศึกษาคณะวิศวกรรมศาสตร์ ชั้นปีที่ 1–4 มหาวิทยาลัยหอการค้าไทย · 1 รหัสนักศึกษา / 1 สิทธิ์โหวต' },
@@ -1653,7 +1808,11 @@
     }
 
     function switchTab(tab) {
-      if (tab === 'admin' && !adminPreview) return;
+      if (tab === 'admin' && !isAdmin()) {
+        showToast('กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินก่อนใช้งานหน้านี้');
+        openLoginModal('admin');
+        return;
+      }
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById('tab-' + tab);
       if (target) target.classList.remove('hidden');
@@ -2155,7 +2314,11 @@
     document.getElementById('reject-modal').addEventListener('click', (e) => {
       if (e.target.id === 'reject-modal') closeRejectModal();
     });
+    document.getElementById('login-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal') closeLoginModal();
+    });
 
+    applyAuthState();
     switchTab('overview');
   </script>
 </body>
