@@ -1577,12 +1577,56 @@
       if (mobileBtn) mobileBtn.textContent = 'ออก (' + (currentSession.role === 'admin' ? 'Admin' : 'นศ.') + ')';
       showApprovedBadge();
     }
+    function renderCheckRemove() {
+      document.querySelectorAll('.approved-check').forEach(el => el.remove());
+      const mobileBtn = document.getElementById('mobile-auth-trigger');
+      if (mobileBtn) mobileBtn.textContent = 'ออก (นศ.)';
+    }
+    function notifyStatus(studentId, info) {
+      const old = document.getElementById('status-notify');
+      if (info.status !== 'approved' && info.status !== 'rejected') {
+        if (old) old.remove();
+        return;
+      }
+      const key = 'utcc_status_seen_' + studentId;
+      const value = info.status + '|' + (info.reject_reason || '');
+      try { if (localStorage.getItem(key) === value) return; } catch {}
+      if (old && old.dataset.value === studentId + value) return;
+      if (old) old.remove();
+      const ok = info.status === 'approved';
+      const box = document.createElement('div');
+      box.id = 'status-notify';
+      box.dataset.value = studentId + value;
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;color:#18181b;box-shadow:0 10px 30px rgba(0,0,0,.4);border-left:6px solid ' + (ok ? '#22c55e' : '#dc2626');
+      const add = (tag, text, css) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.style.cssText = css;
+        box.appendChild(el);
+        return el;
+      };
+      add('div', ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:700;margin-bottom:6px;');
+      add('div', ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (info.reject_reason || 'ไม่ได้ระบุ'), 'font-size:14px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere;');
+      add('button', 'รับทราบ', 'padding:6px 14px;border:0;border-radius:8px;background:#18181b;color:#fff;cursor:pointer;font:inherit;').onclick = () => {
+        try { localStorage.setItem(key, value); } catch {}
+        box.remove();
+      };
+      document.body.appendChild(box);
+    }
+    setInterval(() => { if (!document.hidden) showApprovedBadge(); }, 30000);
     async function showApprovedBadge() {
       const session = currentSession;
       if (!session || session.role !== 'student' || !useLiveBackend()) return;
       try {
-        const approved = await window.UTCC_API.isApproved(session.id);
-        if (approved !== true || currentSession !== session) return;
+        const rows = await window.UTCC_API.getRegistrationStatus(session.id);
+        const info = Array.isArray(rows) ? rows[0] : null;
+        if (!info || currentSession !== session) return;
+        notifyStatus(session.id, info);
+        if (info.status !== 'approved') {
+          renderCheckRemove();
+          return;
+        }
         const chip = document.querySelector('#auth-header-controls .auth-user-chip');
         if (chip && !chip.querySelector('.approved-check')) {
           chip.insertAdjacentHTML('afterbegin', '<span class="approved-check" title="ได้รับการอนุมัติแล้ว" aria-label="ได้รับการอนุมัติแล้ว" style="color:#22c55e;font-weight:700;margin-right:6px;">✔</span>');
@@ -1708,6 +1752,7 @@
         await window.UTCC_API.signOut();
       }
       saveSession(null);
+      document.getElementById('status-notify')?.remove();
       applyAuthState();
       showToast('ออกจากระบบเรียบร้อยแล้ว');
     }

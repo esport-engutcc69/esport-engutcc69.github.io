@@ -175,9 +175,9 @@
       });
     },
 
-    // สถานะอนุมัติ (คืนค่าแค่ true/false)
-    async isApproved(studentId) {
-      return req('/rest/v1/rpc/is_student_approved', {
+    // สถานะอนุมัติ (คืนค่าแค่สถานะและเหตุผลที่ปฏิเสธ)
+    async getRegistrationStatus(studentId) {
+      return req('/rest/v1/rpc/get_registration_status', {
         method: 'POST',
         headers: { apikey: cfg().SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ p_student_id: studentId })
