@@ -344,7 +344,6 @@
     .login-role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: #f4f4f5; border: 1px solid #e4e4e7; }
     .login-role-btn { padding: 8px 10px; border-radius: 9px; border: none; font-size: 12.5px; font-weight: 600; cursor: pointer; background: transparent; color: #71717a; transition: all 0.16s ease; }
     .login-role-btn.active { background: #fff; color: var(--burgundy); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
-    .demo-hint { padding: 9px 12px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; background: rgba(128, 0, 32, 0.05); border: 1px solid rgba(128, 0, 32, 0.16); color: #52525b; }
     .password-wrap { position: relative; display: flex; align-items: center; }
     .password-wrap .input { padding-right: 42px; }
     .pw-toggle-btn { position: absolute; right: 6px; width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; color: #71717a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
@@ -1321,6 +1320,7 @@
             <span style="font-size:11px; color:var(--text-soft);">อัปเดตทันที</span>
           </div>
           <div id="vote-live-bars"></div>
+          <div id="vote-sync-status" role="status" style="font-size:12px; color:var(--text-soft);"></div>
 
           <div id="vote-suggestions-box" class="hidden" style="padding-top:14px; border-top:1px solid rgba(228,228,231,0.85);">
             <div style="font-size:12px; font-weight:500; color:var(--text-muted); margin-bottom:8px;">เกมที่มีการเสนอเพิ่มเติม</div>
@@ -1337,7 +1337,6 @@
           <div style="font-size:11px; font-weight:600; color:var(--burgundy); margin-bottom:4px;">ADMIN DASHBOARD · PHASE 1</div>
           <h2>จัดการคำขอยืนยันตัวตน &amp; สรุปผลโหวต</h2>
         </div>
-        <button class="btn btn-glass btn-sm" onclick="resetDemoData()">รีเซ็ตข้อมูลตัวอย่าง (Demo)</button>
       </div>
 
       <div class="grid-4">
@@ -1489,7 +1488,6 @@
           <label>ชื่อที่ต้องการแสดง (ไม่บังคับ)</label>
           <input id="login-student-name" class="input" type="text" placeholder="หากเคยลงทะเบียน ระบบจะดึงชื่อให้อัตโนมัติ" />
         </div>
-        <div class="demo-hint">โหมดสาธิต Frontend: หลังเชื่อม Supabase / Backend จะเปลี่ยนเป็นระบบยืนยันตัวตนจริง</div>
         <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบนักศึกษา</button>
       </form>
 
@@ -1516,7 +1514,6 @@
             </button>
           </div>
         </div>
-        <div class="demo-hint">โหมดทดสอบ UI (ห้ามใช้บนระบบจริง): ใช้ <strong>admin</strong> / <strong>utcc2026</strong> เพื่อปลดล็อกเมนูแอดมิน</div>
         <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบแอดมิน</button>
       </form>
     </div>
@@ -1725,7 +1722,6 @@
     }
     renderPhaseNews();
 
-    const STORAGE_VOTES_KEY = 'utcc_eng_esports_votes_v1';
 
     const GAMES = [
       { id: 'valorant', name: 'Valorant', genre: '5v5 Tactical FPS', tag: 'PC' },
@@ -1736,200 +1732,34 @@
     ];
 
     // Generate crisp offline PNG mock evidence using Canvas (no external URLs)
-    function makeMockCardPng({ type, name, id, major, faculty = 'คณะวิศวกรรมศาสตร์', year = 'ปี 2', blur = false }) {
-      const c = document.createElement('canvas');
-      c.width = 640;
-      c.height = 400;
-      const ctx = c.getContext('2d');
-
-      ctx.fillStyle = '#fafafa';
-      ctx.fillRect(0, 0, 640, 400);
-      ctx.strokeStyle = '#d4d4d8';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, 636, 396);
-
-      if (blur) ctx.filter = 'blur(3.2px)';
-
-      ctx.fillStyle = type === 'card' ? '#800020' : '#1f2937';
-      ctx.fillRect(0, 0, 640, 86);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 20px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText('มหาวิทยาลัยหอการค้าไทย (UTCC)', 34, 42);
-      ctx.fillStyle = '#e4e4e7';
-      ctx.font = '500 12px "Segoe UI", sans-serif';
-      ctx.fillText(type === 'card' ? 'UTCC STUDENT ID CARD' : 'UTCC MOBILE APP · PROFILE', 34, 68);
-
-      // Avatar placeholder
-      ctx.fillStyle = '#e4e4e7';
-      ctx.fillRect(34, 120, 128, 160);
-      ctx.fillStyle = '#a1a1aa';
-      ctx.beginPath();
-      ctx.arc(98, 174, 28, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(98, 260, 42, Math.PI, 0);
-      ctx.fill();
-
-      // Fields
-      ctx.fillStyle = '#71717a';
-      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText('ชื่อ-นามสกุล', 190, 148);
-      ctx.fillStyle = '#18181b';
-      ctx.font = 'bold 22px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText(name, 190, 178);
-
-      ctx.fillStyle = '#71717a';
-      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText('รหัสนักศึกษา', 190, 214);
-      ctx.fillStyle = '#800020';
-      ctx.font = 'bold 22px "Segoe UI", sans-serif';
-      ctx.fillText(id, 190, 244);
-
-      ctx.fillStyle = '#71717a';
-      ctx.font = '13px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText('คณะ / สาขาวิชา', 190, 282);
-      ctx.fillStyle = '#18181b';
-      ctx.font = '600 16px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText(`${faculty} (${year})`, 190, 308);
-      ctx.fillStyle = '#52525b';
-      ctx.font = '14px "IBM Plex Sans Thai", "Segoe UI", sans-serif';
-      ctx.fillText(major, 190, 334);
-
-      ctx.fillStyle = '#f4f4f5';
-      ctx.fillRect(34, 318, 128, 30);
-      ctx.strokeStyle = '#e4e4e7';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(34, 318, 128, 30);
-      ctx.fillStyle = '#71717a';
-      ctx.font = '600 11px "Segoe UI", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('DEMO EVIDENCE', 98, 337);
-
-      ctx.filter = 'none';
-      return c.toDataURL('image/png');
-    }
-
-    function getDefaultRegistrations() {
-      return [
-        {
-          id: 'reg-1',
-          fullName: 'กิตติภพ วัฒนากูล',
-          nickname: 'บอส',
-          studentId: '6605100101',
-          year: 'ปี 3',
-          major: 'วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์',
-          contactType: 'Discord',
-          contactHandle: 'boss_kitti#4421',
-          evidenceUrl: makeMockCardPng({ type: 'card', name: 'กิตติภพ วัฒนากูล', id: '6605100101', major: 'วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์', year: 'ปี 3' }),
-          evidenceName: 'student-card-6605100101.png',
-          status: 'pending',
-          rejectReason: '',
-          createdAt: '2026-12-30T10:15:00Z'
-        },
-        {
-          id: 'reg-2',
-          fullName: 'ณัฐณิชา รัตนากร',
-          nickname: 'มุก',
-          studentId: '6705100214',
-          year: 'ปี 2',
-          major: 'วิศวกรรมอุตสาหการ',
-          contactType: 'Line',
-          contactHandle: 'mook_ie67',
-          evidenceUrl: makeMockCardPng({ type: 'app', name: 'ณัฐณิชา รัตนากร', id: '6705100214', major: 'วิศวกรรมอุตสาหการ', year: 'ปี 2' }),
-          evidenceName: 'utcc-app-6705100214.jpg',
-          status: 'pending',
-          rejectReason: '',
-          createdAt: '2026-12-30T11:40:00Z'
-        },
-        {
-          id: 'reg-3',
-          fullName: 'ปิยวัฒน์ ชัยมงคล',
-          nickname: 'เจ',
-          studentId: '6505100048',
-          year: 'ปี 4',
-          major: 'วิศวกรรมไฟฟ้า',
-          contactType: 'Discord',
-          contactHandle: 'jay_ee65',
-          evidenceUrl: makeMockCardPng({ type: 'card', name: 'ปิยวัฒน์ ชัยมงคล', id: '6505100048', major: 'วิศวกรรมไฟฟ้า', year: 'ปี 4' }),
-          evidenceName: 'id-6505100048.png',
-          status: 'approved',
-          rejectReason: '',
-          createdAt: '2026-12-29T09:20:00Z'
-        },
-        {
-          id: 'reg-4',
-          fullName: 'ศุภกร เกียรติเจริญ',
-          nickname: 'ต้น',
-          studentId: '6805100329',
-          year: 'ปี 1',
-          major: 'วิศวกรรมโลจิสติกส์',
-          contactType: 'IG',
-          contactHandle: '@ton.logi',
-          evidenceUrl: makeMockCardPng({ type: 'app', name: 'ศุภกร เกียรติเจริญ', id: '6805100329', major: 'วิศวกรรมโลจิสติกส์', year: 'ปี 1' }),
-          evidenceName: 'app-screenshot-ton.png',
-          status: 'approved',
-          rejectReason: '',
-          createdAt: '2026-12-29T15:05:00Z'
-        },
-        {
-          id: 'reg-5',
-          fullName: 'ธนพล ศรีสุข',
-          nickname: 'โฟล์ค',
-          studentId: '6701100881',
-          year: 'ปี 2',
-          major: 'การจัดการ (ไม่ใช่คณะวิศวะ)',
-          contactType: 'IG',
-          contactHandle: '@folk_srisuk',
-          evidenceUrl: makeMockCardPng({ type: 'card', name: 'ธนพล ศรีสุข', id: '6701100881', faculty: 'คณะบริหารธุรกิจ', major: 'การจัดการ', year: 'ปี 2', blur: true }),
-          evidenceName: 'photo_blur.jpg',
-          status: 'rejected',
-          rejectReason: 'ไม่พบข้อมูลคณะวิศวกรรมศาสตร์ในหลักฐาน',
-          createdAt: '2026-12-28T17:10:00Z'
-        }
-      ];
-    }
-
-    function getDefaultVotes() {
-      return [
-        { studentId: '6505100048', gameId: 'valorant', customName: '', createdAt: '2026-12-29T09:30:00Z' },
-        { studentId: '6805100329', gameId: 'valorant', customName: '', createdAt: '2026-12-29T15:10:00Z' },
-        { studentId: '6605100101', gameId: 'valorant', customName: '', createdAt: '2026-12-30T10:20:00Z' },
-        { studentId: '6605100112', gameId: 'valorant', customName: '', createdAt: '2026-12-30T10:25:00Z' },
-        { studentId: '6705100214', gameId: 'rov', customName: '', createdAt: '2026-12-30T11:45:00Z' },
-        { studentId: '6705100255', gameId: 'rov', customName: '', createdAt: '2026-12-30T11:50:00Z' },
-        { studentId: '6805100302', gameId: 'rov', customName: '', createdAt: '2026-12-30T12:00:00Z' },
-        { studentId: '6505100099', gameId: 'apex', customName: '', createdAt: '2026-12-30T12:15:00Z' },
-        { studentId: '6605100188', gameId: 'apex', customName: '', createdAt: '2026-12-30T12:20:00Z' },
-        { studentId: '6705100290', gameId: 'fconline', customName: '', createdAt: '2026-12-30T12:30:00Z' },
-        { studentId: '6605100145', gameId: 'other', customName: 'TFT (Teamfight Tactics)', createdAt: '2026-12-30T12:35:00Z' }
-      ];
-    }
-
     let registrations = [];
-    let votes = loadData(STORAGE_VOTES_KEY, getDefaultVotes);
+    let votes = [];
     let adminFilter = 'all';
     let uploadedEvidenceData = '';
     let uploadedEvidenceName = '';
     let activeRejectId = null;
     let selectedVoteGame = 'valorant';
 
-    function loadData(key, fallbackFn) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) {
-          const seed = fallbackFn();
-          localStorage.setItem(key, JSON.stringify(seed));
-          return seed;
-        }
-        return JSON.parse(raw);
-      } catch {
-        return fallbackFn();
+    async function syncVoteSummary() {
+      const status = document.getElementById('vote-sync-status');
+      if (!useLiveBackend()) {
+        status.textContent = 'ยังไม่สามารถโหลดผลโหวตจาก Supabase ได้';
+        return;
       }
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_VOTES_KEY, JSON.stringify(votes));
+      status.textContent = 'กำลังโหลดผลโหวต';
+      try {
+        const rows = await window.UTCC_API.getVoteSummary();
+        if (!Array.isArray(rows)) throw new Error('รูปแบบผลโหวตไม่ถูกต้อง');
+        votes = rows.map(row => ({
+          gameId: row.game_id,
+          customName: row.custom_game_name || '',
+          count: Number(row.vote_count) || 0
+        }));
+        status.textContent = '';
+        renderAll();
+      } catch {
+        status.textContent = 'โหลดผลโหวตไม่สำเร็จ กรุณาลองใหม่ภายหลัง';
+      }
     }
 
     function switchTab(tab) {
@@ -2135,8 +1965,8 @@
       e.preventDefault();
       const studentId = document.getElementById('vote-student-id').value.trim();
       if (!studentId) return;
-      if (!useLiveBackend() && votes.some(v => v.studentId === studentId)) {
-        showToast(`รหัสนักศึกษา ${studentId} ได้ใช้สิทธิ์โหวตไปแล้ว`);
+      if (!useLiveBackend()) {
+        showToast('ยังไม่สามารถบันทึกผลโหวตเข้า Supabase ได้');
         return;
       }
       let customName = '';
@@ -2160,15 +1990,14 @@
           return;
         }
       }
-      votes.push({ studentId, gameId: selectedVoteGame, customName, createdAt: new Date().toISOString() });
-      saveData();
+      await syncVoteSummary();
       document.getElementById('other-game-input').value = '';
       renderAll();
       showToast('บันทึกผลโหวตเรียบร้อย ขอบคุณที่ร่วมโหวต!');
     }
 
     function getVoteStats() {
-      const total = votes.length;
+      const total = votes.reduce((sum, vote) => sum + vote.count, 0);
       const games = GAMES.filter(g => g.id !== 'other').map(g => ({ ...g, count: 0 }));
       const byId = new Map(games.map(g => [g.id, g]));
       const normalizeName = name => String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -2177,7 +2006,7 @@
       votes.forEach(v => {
         if (v.gameId === 'other' && normalizeName(v.customName)) {
           const name = String(v.customName).trim().replace(/\s+/g, ' ');
-          suggestions.push({ name, studentId: v.studentId });
+          suggestions.push({ name, count: v.count });
           const key = normalizeName(name);
           let game = byName.get(key);
           if (!game) {
@@ -2185,9 +2014,17 @@
             games.push(game);
             byName.set(key, game);
           }
-          game.count++;
+          game.count += v.count;
+        } else if (v.gameId === 'other') {
+          let other = byId.get('other');
+          if (!other) {
+            other = { id: 'other', name: 'เสนอเกมอื่นเพิ่มเติม', tag: 'เสนอเพิ่มเติม', count: 0 };
+            games.push(other);
+            byId.set('other', other);
+          }
+          other.count += v.count;
         } else if (byId.has(v.gameId)) {
-          byId.get(v.gameId).count++;
+          byId.get(v.gameId).count += v.count;
         }
       });
       const ranked = games.map(g => ({
@@ -2263,7 +2100,7 @@
       if (suggestions.length) {
         admOther.classList.remove('hidden');
         document.getElementById('admin-other-list').innerHTML = suggestions.map(s =>
-          `<span class="chip">${escapeHtml(s.name)} <span style="color:var(--text-soft);">(${escapeHtml(s.studentId)})</span></span>`
+          `<span class="chip">${escapeHtml(s.name)} <span style="color:var(--text-soft);">(${s.count})</span></span>`
         ).join('');
       } else {
         admOther.classList.add('hidden');
@@ -2381,7 +2218,6 @@
       }
       rec.status = 'approved';
       rec.rejectReason = '';
-      saveData();
       closeEvidenceModal();
       renderAll();
       showToast(`อนุมัติ ${rec.fullName} เรียบร้อยแล้ว`);
@@ -2420,7 +2256,6 @@
       }
       rec.status = 'rejected';
       rec.rejectReason = reason;
-      saveData();
       closeRejectModal();
       closeEvidenceModal();
       renderAll();
@@ -2457,15 +2292,6 @@
 
     function closeEvidenceModal() {
       document.getElementById('evidence-modal').classList.add('hidden');
-    }
-
-    function resetDemoData() {
-      if (!confirm('รีเซ็ตข้อมูลทั้งหมดกลับเป็นข้อมูลตัวอย่างเริ่มต้นหรือไม่?')) return;
-      registrations = getDefaultRegistrations();
-      votes = getDefaultVotes();
-      saveData();
-      renderAll();
-      showToast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว');
     }
 
     function renderAll() {
@@ -2521,12 +2347,27 @@
     document.getElementById('reject-modal').addEventListener('click', (e) => {
       if (e.target.id === 'reject-modal') closeRejectModal();
     });
-    document.getElementById('login-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'login-modal') closeLoginModal();
+    const loginBackdrop = document.getElementById('login-modal');
+    let loginPointerStartedOnBackdrop = false;
+    let loginPointerEndedOnBackdrop = false;
+    loginBackdrop.addEventListener('pointerdown', e => {
+      loginPointerStartedOnBackdrop = e.target === loginBackdrop;
+      loginPointerEndedOnBackdrop = false;
+    });
+    loginBackdrop.addEventListener('pointerup', e => {
+      loginPointerEndedOnBackdrop = e.target === loginBackdrop;
+    });
+    loginBackdrop.addEventListener('click', e => {
+      if (e.target === loginBackdrop && loginPointerStartedOnBackdrop && loginPointerEndedOnBackdrop) {
+        closeLoginModal();
+      }
+      loginPointerStartedOnBackdrop = false;
+      loginPointerEndedOnBackdrop = false;
     });
 
     applyAuthState();
     switchTab('overview');
+    syncVoteSummary();
   </script>
 </body>
 </html>
