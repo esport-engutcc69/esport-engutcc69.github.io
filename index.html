@@ -903,6 +903,23 @@
       max-width: 90vw;
       text-align: center;
     }
+    /* Compact horizontal phase cards on phones */
+    @media (max-width: 639px) {
+      #tab-overview .grid-3:has(.phase-card) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        align-items: stretch;
+      }
+      #tab-overview .phase-card { min-width: 0; padding: 8px 6px; border-radius: 12px; }
+      #tab-overview .phase-head { flex-wrap: nowrap; gap: 3px; margin-bottom: 6px; min-height: 16px; }
+      #tab-overview .phase-card[aria-label="Phase 3"] .phase-head .badge { display: none; }
+      #tab-overview .phase-tag, #tab-overview .phase-card .badge { font-size: 9px; line-height: 1.2; }
+      #tab-overview .phase-card .badge { padding: 3px 5px; }
+      #tab-overview .phase-image { margin-bottom: 6px; border-radius: 6px; }
+      #tab-overview .phase-question { font-size: 24px; }
+      #tab-overview .phase-card h3 { font-size: 11px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+      #tab-overview .phase-card p { display: none; }
+    }
   </style>
 </head>
 <body>
