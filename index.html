@@ -1575,6 +1575,7 @@
           + '<button class="auth-btn" onclick="logoutUser()">ออกจากระบบ</button>';
       }
       if (mobileBtn) mobileBtn.textContent = 'ออก (' + (currentSession.role === 'admin' ? 'Admin' : 'นศ.') + ')';
+      renderBell();
       showApprovedBadge();
     }
     function renderCheckRemove() {
@@ -1582,38 +1583,78 @@
       const mobileBtn = document.getElementById('mobile-auth-trigger');
       if (mobileBtn) mobileBtn.textContent = 'ออก (นศ.)';
     }
+    let latestNotice = null;
+    function noticeSeen(n) {
+      try { return localStorage.getItem('utcc_status_seen_' + n.studentId) === n.value; } catch { return false; }
+    }
     function notifyStatus(studentId, info) {
-      const old = document.getElementById('status-notify');
-      if (info.status !== 'approved' && info.status !== 'rejected') {
-        if (old) old.remove();
+      const has = info.status === 'approved' || info.status === 'rejected';
+      latestNotice = has ? { studentId, status: info.status, reason: info.reject_reason || '', value: info.status + '|' + (info.reject_reason || '') } : null;
+      renderBell();
+    }
+    function renderBell() {
+      document.querySelectorAll('.notify-bell').forEach(el => el.remove());
+      if (!currentSession || currentSession.role !== 'student') {
+        latestNotice = null;
+        document.getElementById('notify-panel')?.remove();
         return;
       }
-      const key = 'utcc_status_seen_' + studentId;
-      const value = info.status + '|' + (info.reject_reason || '');
-      try { if (localStorage.getItem(key) === value) return; } catch {}
-      if (old && old.dataset.value === studentId + value) return;
-      if (old) old.remove();
-      const ok = info.status === 'approved';
-      const box = document.createElement('div');
-      box.id = 'status-notify';
-      box.dataset.value = studentId + value;
-      box.setAttribute('role', 'alert');
-      box.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;color:#18181b;box-shadow:0 10px 30px rgba(0,0,0,.4);border-left:6px solid ' + (ok ? '#22c55e' : '#dc2626');
-      const add = (tag, text, css) => {
-        const el = document.createElement(tag);
+      if (latestNotice && latestNotice.studentId !== currentSession.id) latestNotice = null;
+      const unread = latestNotice && !noticeSeen(latestNotice);
+      const make = () => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'auth-btn notify-bell';
+        btn.setAttribute('aria-label', unread ? 'การแจ้งเตือน (มีรายการใหม่)' : 'การแจ้งเตือน');
+        btn.style.position = 'relative';
+        btn.textContent = '🔔';
+        if (unread) {
+          const dot = document.createElement('span');
+          dot.style.cssText = 'position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ef4444;';
+          btn.appendChild(dot);
+        }
+        btn.onclick = toggleNotifyPanel;
+        return btn;
+      };
+      document.getElementById('auth-header-controls')?.prepend(make());
+      const mobileBtn = document.getElementById('mobile-auth-trigger');
+      if (mobileBtn) {
+        const bell = make();
+        bell.classList.add('mobile-auth-btn');
+        mobileBtn.after(bell);
+      }
+    }
+    function toggleNotifyPanel(e) {
+      e.stopPropagation();
+      const open = document.getElementById('notify-panel');
+      if (open) { open.remove(); return; }
+      const n = latestNotice;
+      const panel = document.createElement('div');
+      panel.id = 'notify-panel';
+      const top = Math.round(e.currentTarget.getBoundingClientRect().bottom + 10);
+      panel.style.cssText = 'position:fixed;right:16px;top:' + top + 'px;z-index:9999;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;color:#18181b;box-shadow:0 10px 30px rgba(0,0,0,.4);';
+      panel.onclick = ev => ev.stopPropagation();
+      const add = (text, css) => {
+        const el = document.createElement('div');
         el.textContent = text;
         el.style.cssText = css;
-        box.appendChild(el);
-        return el;
+        panel.appendChild(el);
       };
-      add('div', ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:700;margin-bottom:6px;');
-      add('div', ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (info.reject_reason || 'ไม่ได้ระบุ'), 'font-size:14px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere;');
-      add('button', 'รับทราบ', 'padding:6px 14px;border:0;border-radius:8px;background:#18181b;color:#fff;cursor:pointer;font:inherit;').onclick = () => {
-        try { localStorage.setItem(key, value); } catch {}
-        box.remove();
-      };
-      document.body.appendChild(box);
+      add('การแจ้งเตือน', 'font-weight:700;margin-bottom:10px;');
+      if (!n) {
+        add('ยังไม่มีการแจ้งเตือน', 'font-size:14px;color:#71717a;');
+      } else {
+        const ok = n.status === 'approved';
+        add(ok ? '✅ ข้อมูลได้รับการยืนยันแล้ว' : '❌ ข้อมูลไม่ผ่านการตรวจสอบ', 'font-weight:600;color:' + (ok ? '#15803d' : '#b91c1c'));
+        add(ok ? 'แอดมินอนุมัติการลงทะเบียนของคุณเรียบร้อยแล้ว' : 'เหตุผล: ' + (n.reason || 'ไม่ได้ระบุ'), 'font-size:14px;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;');
+      }
+      document.body.appendChild(panel);
+      if (n) {
+        try { localStorage.setItem('utcc_status_seen_' + n.studentId, n.value); } catch {}
+        renderBell();
+      }
     }
+    document.addEventListener('click', () => document.getElementById('notify-panel')?.remove());
     setInterval(() => { if (!document.hidden) showApprovedBadge(); }, 30000);
     async function showApprovedBadge() {
       const session = currentSession;
@@ -1752,7 +1793,7 @@
         await window.UTCC_API.signOut();
       }
       saveSession(null);
-      document.getElementById('status-notify')?.remove();
+      document.getElementById('notify-panel')?.remove();
       applyAuthState();
       showToast('ออกจากระบบเรียบร้อยแล้ว');
     }
